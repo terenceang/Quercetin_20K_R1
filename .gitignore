@@ -79,6 +79,7 @@ Hardware/mainboard/kicad/fp-info-cache
 
 # Agent runtime local caches
 .gemini/
+.agents/
 
 # Release packages
 Release/roms/*

@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: web-ui-export
-expected_outcome: |
-  A runbook that: runs the Web build/export (npm run export in Code/Web, regenerating
-  Code/Firmware/include/web_assets.h), then rebuilds and reflashes the ESP32 firmware
-  (pio run -e esp32-s3-wroom-1-n16r8, upload to COM49), explaining that the UI ships inside
-  the MCU flash image so skipping the reflash is why changes don't appear. Should also mention
-  npm run dev with its /api proxy for iterating without reflashing.
