@@ -1,0 +1,37 @@
+signal,gpio,module_pin,net,notes
+SPI_SCK,10,18,SPI_SCK,SPI link to FPGA (native FSPI)
+SPI_MISO,11,19,SPI_MISO_E,SPI link to FPGA (native FSPI)
+SPI_CS,12,20,SPI_CS,SPI link to FPGA (native FSPI); up to 40 MHz
+SPI_MOSI,13,21,SPI_MOSI,SPI link to FPGA (native FSPI)
+COPPER_IRQ,21,23,COPPER_IRQ,Ready/attention output to FPGA (12.2)
+SD_CLK,8,12,SD_CLK_E,SDMMC 1-bit host (GPIO matrix; off the octal-PSRAM pins)
+SD_CMD,3,15,SD_CMD,SDMMC 1-bit host (strapping pin: the 10k CMD pull-up holds it high at reset)
+SD_D0,7,7,SD_DAT0,SDMMC 1-bit host
+SD_CD,4,4,SD_CD,Card-detect switch input with pull-up
+I2C_SDA,1,39,I2C_SDA,Shared I2C bus (RTC and TUSB320)
+I2C_SCL,2,38,I2C_SCL,Shared I2C bus (RTC and TUSB320)
+USB_D-,19,13,USB_DM,Native USB OTG host (Port 2)
+USB_D+,20,14,USB_DP,Native USB OTG host (Port 2)
+TXD0,43,37,ESP_TXD0,UART0 to USB-UART bridge (CH340C)
+RXD0,44,36,ESP_RXD0,UART0 to USB-UART bridge (CH340C)
+FPGA_TCK,47,24,ESP_TCK,FPGA JTAG OTA link through the selector mux (JP1 on ESP)
+FPGA_TMS,9,17,ESP_TMS,FPGA JTAG OTA link through the selector mux (JP1 on ESP)
+FPGA_TDI,18,11,ESP_TDI,FPGA JTAG OTA link through the selector mux (JP1 on ESP)
+FPGA_TDO,14,22,ESP_TDO,FPGA JTAG OTA link through the selector mux (JP1 on ESP) (input)
+JTAG_BUF_EN,48,25,JTAG_BUF_EN,Rev1: not connected (reserved); the JTAG source is chosen by the JP1 selector
+USB_HOST_FLT,38,31,USB_HOST_FLT,Port 2 USB host overcurrent fault (active low)
+V5_SENSE,5,5,V5_SENSE,ADC1 channel 4: 5V through a divider (rev2 only; not connected in rev1)
+WING_INT_N,6,6,WING_INT_N,Wing interrupt in (open drain wired-OR, active low, internal pull-up); triggers a Wing bus re-scan
+USB_HOST_EN,39,32,USB_HOST_EN,Enables the USB host 5 V switch
+FPGA_DONE,40,33,FPGA_DONE,Input from the FPGA DONE pin (SO-DIMM 136)
+FPGA_RECONFIG_N,41,34,FPGA_RECONFIG_N,Open-drain to the FPGA RECONFIG_N pin (SO-DIMM 96)
+MENU_BTN,16,9,MENU_BTN,Input with pull-up: OSD menu (short = next, long = select)
+TUSB_INT,42,35,TUSB_INT,TI TUSB320 CC controller interrupt (active low; rev2 only)
+BOOT,0,27,ESP_BOOT,Strapping: low at reset enters the USB bootloader
+NC,46,16,,GPIO46 strapping pin (no connect)
+STATUS_LED,17,10,STATUS_LED,Status NeoPixel LED2 DIN via R14 (2.2 kohm) and NPN Q11 inverted
+CAPTURE_BTN,15,8,CAPTURE_BTN,Input with pull-up: screenshot, Capture menu, Back
+MAIN_EN,45,26,MAIN_EN,Enables the +5V_MAIN power switch (strapping: 100k pull-down)
+NC,35,28,,Octal PSRAM on the N16R8 module: must stay unconnected
+NC,36,29,,Octal PSRAM on the N16R8 module: must stay unconnected
+NC,37,30,,Octal PSRAM on the N16R8 module: must stay unconnected

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-30 13:56:10 UTC",
+  "bundle_count": 7,
+  "bundles": [
+    {
+      "profile": "core",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_core.zip",
+      "size": 2528618,
+      "crc32": "D271AD82",
+      "sha256": "160ff86396ea292b8c31fb9bccebcee97e9995144a96ca528272d15d8c598613",
+      "description": "Minimalist Apple //e: RamWorks III 16MB, No-Slot Clock, dual Disk II floppy drives in Slot 6",
+      "rom_set": "enhanced",
+      "rom_count": 3,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:54:48 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "AC5703C1"
+        },
+        "firmware_merged.bin": {
+          "size": 1564144,
+          "crc32": "B0B1D89D"
+        },
+        "firmware_app.bin": {
+          "size": 1433072,
+          "crc32": "46DB9FFD"
+        }
+      }
+    },
+    {
+      "profile": "cpm",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_cpm.zip",
+      "size": 2571383,
+      "crc32": "F7240838",
+      "sha256": "87a9bc774e02ca765873ac47190ea449783ea99364229f6ad24c600e108f2729",
+      "description": "CP/M 2.2 Workstation: RamWorks III 16MB, No-Slot Clock, Grappler+ in Slot 1, Super Serial Card in Slot 2, Z-80 SoftCard in Slot 5, Disk II in Slot 6, ProDOS HD in Slot 7",
+      "rom_set": "enhanced",
+      "rom_count": 5,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:55:04 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "580EE6D4"
+        },
+        "firmware_merged.bin": {
+          "size": 1566256,
+          "crc32": "8F23D2E3"
+        },
+        "firmware_app.bin": {
+          "size": 1435184,
+          "crc32": "F2375946"
+        }
+      }
+    },
+    {
+      "profile": "diagnostic",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_diagnostic.zip",
+      "size": 2522796,
+      "crc32": "71E84FA9",
+      "sha256": "5c11c436e40074e693a8095041c65d685f286086f501e2ae355f7350f434b726",
+      "description": "Hardware diagnostics: RamWorks III 16MB, No-Slot Clock, Disk II in Slot 6, 1983 Diagnostic Card in Slot 7",
+      "rom_set": "enhanced",
+      "rom_count": 5,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:55:20 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "FD41DBD7"
+        },
+        "firmware_merged.bin": {
+          "size": 1564192,
+          "crc32": "82F941FD"
+        },
+        "firmware_app.bin": {
+          "size": 1433120,
+          "crc32": "D5FDF0E9"
+        }
+      }
+    },
+    {
+      "profile": "gaming",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_gaming.zip",
+      "size": 2623522,
+      "crc32": "01AD9EF6",
+      "sha256": "36dfbb59595d0f980216622426ea6080ae82c1e6ae85b3e8fba3c09a7e1eda67",
+      "description": "Gaming configuration: RamWorks III 16MB, No-Slot Clock, Mockingboard C in Slot 4, dual Disk II in Slot 6, ProDOS HD in Slot 7",
+      "rom_set": "enhanced",
+      "rom_count": 3,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:55:36 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "237BFB8C"
+        },
+        "firmware_merged.bin": {
+          "size": 1566160,
+          "crc32": "3E8F2BB1"
+        },
+        "firmware_app.bin": {
+          "size": 1435088,
+          "crc32": "82A415AA"
+        }
+      }
+    },
+    {
+      "profile": "gui",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_gui.zip",
+      "size": 2561976,
+      "crc32": "BA87C363",
+      "sha256": "e2eabfe3264c69ceb147c7d60c9e12bd43ac9b25b42528c46a6e7a899595a1ff",
+      "description": "Productivity & Desktop Publishing: RamWorks III 16MB, No-Slot Clock, Grappler+ in Slot 1, Super Serial Card in Slot 2, Apple II Mouse Card in Slot 4, Dual Disk II in Slot 6, ProDOS HD in Slot 7",
+      "rom_set": "enhanced",
+      "rom_count": 6,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:55:53 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "BAA49B72"
+        },
+        "firmware_merged.bin": {
+          "size": 1566288,
+          "crc32": "0C4D7B9B"
+        },
+        "firmware_app.bin": {
+          "size": 1435216,
+          "crc32": "1B00A112"
+        }
+      }
+    },
+    {
+      "profile": "pcpi",
+      "tag": "factory",
+      "file": "Bundles/q2e_bundle_pcpi.zip",
+      "size": 2571942,
+      "crc32": "4B6848D2",
+      "sha256": "99f709f6f3ad8a74a78a0dad3161ffc6d006a0cf234b3a3776ff527dd4354da0",
+      "description": "PCPI Appli-Card CP/M Workstation: RamWorks III 16MB, No-Slot Clock, Grappler+ in Slot 1, Super Serial Card in Slot 2, PCPI Appli-Card (6 MHz Z-80 + 64KB RAM) in Slot 5, Disk II in Slot 6, ProDOS HD in Slot 7",
+      "rom_set": "enhanced",
+      "rom_count": 6,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:56:10 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "DA49E6F8"
+        },
+        "firmware_merged.bin": {
+          "size": 1566320,
+          "crc32": "CFD13799"
+        },
+        "firmware_app.bin": {
+          "size": 1435248,
+          "crc32": "3B88218B"
+        }
+      }
+    },
+    {
+      "profile": "selftest",
+      "tag": "selftest",
+      "file": "SelfTest/q2e_bundle_selftest.zip",
+      "size": 2477950,
+      "crc32": "9D801D04",
+      "sha256": "a5c489e718819eff61c1ebd8505eadc0d6d9526cc55b0dd5bef49777e50f7346",
+      "description": "Unattended Rev 1 Hardware Self-Test Suite (Y_OSC1 14M, PLLs, DDR3, SRAM U11, 65C02, HDMI, SPI, SD, RTC, PSRAM, Wi-Fi, USB 5V)",
+      "rom_set": "none",
+      "rom_count": 0,
+      "debugger": false,
+      "git_commit": "eaa9545",
+      "build_date": "2026-11-30 13:54:28 UTC",
+      "files": {
+        "fpga.fs": {
+          "size": 7264154,
+          "crc32": "BC8182B6"
+        },
+        "firmware_merged.bin": {
+          "size": 1573536,
+          "crc32": "805805C2"
+        },
+        "firmware_app.bin": {
+          "size": 1442464,
+          "crc32": "874F243C"
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "name": "flash_bundle.exe",
+      "file": "flash_bundle.exe",
+      "size": 15616299,
+      "crc32": "394B3911",
+      "sha256": "dc9595d51c831f02bcbea551a69e0ded063cad8e3a34c38db607624650e261e4"
+    }
+  ]
+}

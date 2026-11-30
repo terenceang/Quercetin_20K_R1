@@ -1,0 +1,26 @@
+{
+  "name": "gui",
+  "description": "Productivity & Desktop Publishing: RamWorks III 16MB, No-Slot Clock, Grappler+ in Slot 1, Super Serial Card in Slot 2, Apple II Mouse Card in Slot 4, Dual Disk II in Slot 6, ProDOS HD in Slot 7",
+  "clock": "nsc",
+  "slots": {
+    "1": "grappler",
+    "2": "ssc",
+    "3": "ramworks",
+    "4": "mouse",
+    "5": "none",
+    "6": "disk2",
+    "7": "prodos_hd"
+  },
+  "drives": {
+    "s6d1": "",
+    "s6d2": "",
+    "s7d1": "geos.hdv",
+    "s7d2": ""
+  },
+  "settings": {
+    "video": "white",
+    "scanlines": 0,
+    "speed": 0,
+    "ramworks": "16MB"
+  }
+}

@@ -1,0 +1,14 @@
+LCSC Part Number,Manufacturer Part Number,Manufacturer,Quantity,Designator,Package,Description
+C225721,AS0A621-H2S6-7H,FOXCONN,1,J6,"SMD, P=0.6mm R/A",204-Pin DDR3 SO-DIMM Socket Standard Key (Tang Primer 20K SOM)
+C2913202,ESP32-S3-WROOM-1-N16R8,Espressif Systems,1,U6,"SMD-41, 18x25.5mm",Wi-Fi BLE MCU Module Dual-core 240MHz 16MB Flash 8MB PSRAM
+C131342,B6B-PH-K-S(LF)(SN),JST,1,J1,"THT, P=2.0mm vertical","JST PH 6-pin vertical through-hole header (front panel, hand-soldered)"
+C114130,530470210,MOLEX,1,J3,"THT, P=1.25mm vertical","Molex PicoBlade 53047-0210 2-pin vertical through-hole header (RTC battery, hand-soldered)"
+C178547,EEE-FK1H100UR,Panasonic,2,"C2, C5","SMD 5x5.8mm","10 uF 50 V aluminium electrolytic (LDO output and 5 V input; hand-soldered SMD, mind polarity)"
+C295523,OXETGLJANF-14.31818MHZ,Taitien,1,Y1,SMD 3.2x2.5mm,14.31818 MHz 3.3V CMOS Crystal Oscillator (Bottom side)
+C49678,CC0805KRX7R9BB104,Yageo,4,"C7, C9, C17, C18",0805,100nF 50V X7R Ceramic Capacitor (Bottom side)
+C17414,0805W8F1002T5E,Uni-Royal,2,"R11, R36",0805,10 kΩ ±1% Resistor (Bottom side)
+C17561,0805W8F220JT5E,Uni-Royal,1,R30,0805,22 Ω ±1% Resistor (Bottom side clock damping)
+C6917320,KCD1-2P-X,HX,1,SW_PWR (Panel),Panel Cutout 21x15mm,"Rocker Switch SPST 6A 250V (Panel Mount, wires to J1)"
+C19634104,L-132XGD,Kingbright,1,LED_PWR (Panel),3mm THT Diffused,"3mm Green Diffused LED (Panel Mount, wires to J1 pins 3-4)"
+C157952,PHR-6,JST,1,J1_MATING (Cable),Crimp Housing 2.0mm,JST PH 6-Pin 2.0mm Pitch Crimp Housing (Cable side)
+C111515,SPH-002T-P0.5S,JST,6,J1_PINS (Cable),Crimp Contact 24-30AWG,JST PH Female Crimp Terminals for PHR-6 housing

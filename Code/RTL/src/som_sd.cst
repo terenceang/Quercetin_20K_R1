@@ -1,0 +1,21 @@
+// SOM MicroSD socket J2 (Bank 2 LVCMOS33).
+//
+// These balls are on the Tang module, not on the SO-DIMM edge, so they are not
+// in tools/pins.csv and gen_cst.py cannot derive them.  It appends this file to
+// src/selftest.cst instead, so regenerating the CST keeps the SOM SD test
+// buildable (before, a hand-added block here was silently deleted by a regen).
+// See PRD 04-hw-fpga-som.md §4.1.
+IO_LOC "som_sd_clk" N10;
+IO_PORT "som_sd_clk" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "som_sd_cmd" R14;
+IO_PORT "som_sd_cmd" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "som_sd_dat0" M8;
+IO_PORT "som_sd_dat0" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "som_sd_dat1" M7;
+IO_PORT "som_sd_dat1" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "som_sd_dat2" M10;
+IO_PORT "som_sd_dat2" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "som_sd_dat3" N11;
+IO_PORT "som_sd_dat3" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "som_sd_cd_n" D15;
+IO_PORT "som_sd_cd_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;

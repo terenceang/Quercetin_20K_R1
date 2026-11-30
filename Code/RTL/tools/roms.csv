@@ -1,0 +1,17 @@
+set,file,lines,crc32,tops,card,contents,source
+,disk2_p5a.hex,256,ce7144f6,"q2e,q2e_developer",disk2,Disk II boot ROM 341-0027 (P5A) at $C600,Cards/Apple Disk II 16 Sector Interface Card ROM P5 - 341-0027.bin
+,thunderclock_plus.hex,2048,1b99c4e3,"q2e,q2e_developer",thunderclock,Thunderclock Plus card firmware,Cards/Thunderclock Plus ROM.bin
+enhanced,apple2e_char.hex,4096,2651014d,"q2e,q2e_developer",,Enhanced //e video ROM 342-0265-A (US),System/Enhanced/Apple IIe Enhanced Video ROM - 342-0265-A - US 1983.bin
+enhanced-uk,apple2e_char.hex,4096,dda11653,"q2e,q2e_developer",,Enhanced //e video ROM 342-0273-A (UK),System/Enhanced/Apple IIe Enhanced Video ROM - 342-0273-A - US-UK.bin@0000-0FFF
+enhanced-de,apple2e_char.hex,4096,1d253ca6,"q2e,q2e_developer",,Enhanced //e video ROM 342-0275-A (DE),System/Enhanced/Apple IIe Enhanced Video ROM - 342-0275-A - US-DE.bin@0000-0FFF
+"enhanced,enhanced-uk,enhanced-de",apple2e_rom.hex,16384,1d70b193,"q2e,q2e_developer",,Enhanced //e system ROM $C000-$FFFF (342-0304-A CD + 342-0303-A EF),System/Enhanced/Apple IIe Enhanced ROM Pages C0-DF - 342-0304-A - 1984.bin + System/Enhanced/Apple IIe Enhanced ROM Pages E0-FF - 342-0303-A - 1984.bin
+original,apple2e_char.hex,4096,816a86f1,"q2e,q2e_developer",,Original (non-Enhanced) //e video ROM 342-0133-A (US),System/Original/Apple IIe Video ROM - 342-0133-A - US 1982.bin
+original-uk,apple2e_char.hex,4096,7a9a91ef,"q2e,q2e_developer",,Original (non-Enhanced) //e video ROM 341-0160-A (UK),System/Original/Apple IIe Video ROM - 341-0160-A - US-UK.bin@0000-0FFF
+original-de,apple2e_char.hex,4096,0d72f153,"q2e,q2e_developer",,Original (non-Enhanced) //e video ROM 341-0161-A (DE),System/Original/Apple IIe Video ROM - 341-0161-A - US-DE 1982.bin@0000-0FFF
+"original,original-uk,original-de",apple2e_rom.hex,16384,281592e5,"q2e,q2e_developer",,Original (non-Enhanced) //e system ROM $C000-$FFFF (342-0135-A CD + 342-0134-A EF),System/Original/Apple IIe ROM Pages C0-DF - 342-0135-A - 1982.bin + System/Original/Apple IIe ROM Pages E0-FF - 342-0134-A - 1982.bin
+,ssc_rom.hex,2048,b7539d4c,"q2e,q2e_developer",ssc,Super Serial Card ROM 341-0065-A ($C800-$CFFF; $C100 page from offset $700),Cards/Apple Super Serial Card ROM - 341-0065-A.bin
+,mouse_rom.hex,2048,0bcd1e8e,"q2e,q2e_developer",mouse,Apple II Mouse Card ROM 342-0270-C ($Cs00 paged),Cards/Apple II Mouse Card ROM - 342-0270-C.bin
+,grappler_rom.hex,4096,6f88b70c,"q2e,q2e_developer",grappler,Orange Micro Grappler+ ROM v3.2 ($Cs00/$C800 paged),Cards/Grappler Plus ROM - 3.2.bin
+,diag_u11.hex,4096,e8d813f6,"q2e,q2e_developer,q2e_diag",diag,Apple //e Diagnostic Card U11 077-0026 ($D000-$DFFF; lower 4 KB of the 8 KB EPROM),Diagnostic/Apple IIe Diagnostic ROM Lower - 077-0026.bin@0000-0FFF
+,diag_u9.hex,8192,8aa65472,"q2e,q2e_developer,q2e_diag",diag,Apple //e Diagnostic Card U9 077-0027 ($E000-$FFFF),Diagnostic/Apple IIe Diagnostic ROM Upper - 077-0027.bin
+,pcpi_rom.hex,2048,1d461000,"q2e,q2e_developer",pcpi,PCPI Appli-Card Z-80 Boot ROM v9 ($0000-$07FF),Cards/PCPI Appli-Card ROM v9.bin

@@ -1,0 +1,8 @@
+Mouser Part Number,Mfr Part Number,Manufacturer,Quantity,Designator,Package,Description
+955-W65C02S6TPLG-14,W65C02S6TPLG-14,Western Design Center (WDC),1,U_CPU1 (fits in U12 socket),PLCC-44,8-Bit Microprocessor 14MHz 3.3V LVCMOS
+517-PLCC-44-AT-SMT,PLCC-44-AT-SMT,Adam Tech,1,U12,PLCC-44 SMD,44-Pin PLCC SMT IC Socket (1.27mm pitch)
+870-61WV1288ELL10TLI,IS61WV1288EEBLL-10TLI,ISSI,1,U11,TSOP-II-32,128K x 8 High-Speed 10ns 3.3V Asynchronous SRAM
+710-61201021621,61201021621,Wurth Elektronik,1,J5,2x5 Box Header 2.54mm,2x5 Pin 10-Pos 2.54mm Shrouded Box Header (Gowin JTAG)
+649-68000-103HLF,68000-103HLF,Amphenol ICC / FCI,1,JP1,1x3 Pin Header 2.54mm,1x3 Pin 2.54mm Unshrouded Pin Header (JTAG Selector)
+649-65474-001LF,65474-001LF,Amphenol ICC / FCI,1,JP1 (Shunt),2.54mm Shunt,"2.54mm Mini-Jumper Shunt with Handle, Gold Contacts"
+200-PCIE09802FDEMS2,PCIE-098-02-F-D-EMS2,Samtec,1,J8,PCIe x8 Straddle,98-Pin PCIe x8 Straddle-Mount Edge Socket (Expansion Bus)

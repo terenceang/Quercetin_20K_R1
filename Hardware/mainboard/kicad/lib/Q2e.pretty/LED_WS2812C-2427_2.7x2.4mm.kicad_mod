@@ -1,0 +1,536 @@
+(footprint "LED_WS2812C-2427_2.7x2.4mm"
+	(version 20241209)
+	(generator "easyeda-jlc")
+	(layer "F.Cu")
+	(descr "0.6mA 1.1mm 2.4mm 2.7mm 2kHz 3.7V~5.3V 800Kbit/s G:522nm~527nm、R:618nm~623nm、B:462nm~467nm R:120mcd~200mcd、G:350mcd~500mcd、B:55mcd~75mcd 内置上电复位电路、内置掉电复位电路 SMD-4P,2.7x2.4mm RGB LEDs(Built-in IC) ROHS")
+	(tags "component")
+	(property "Reference" "REF**"
+		(at 0 -3.22 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WS2812C-2427"
+		(at 0 3.08 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "0.6mA 1.1mm 2.4mm 2.7mm 2kHz 3.7V~5.3V 800Kbit/s G:522nm~527nm、R:618nm~623nm、B:462nm~467nm R:120mcd~200mcd、G:350mcd~500mcd、B:55mcd~75mcd 内置上电复位电路、内置掉电复位电路 SMD-4P,2.7x2.4mm RGB LEDs(Built-in IC) ROHS"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C4154872"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "worldsemi"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fall Time" "120us"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Data Transmission Rate" "800Kbit/s"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Voltage - Supply" "3.7V~5.3V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Features" "Built-in power-on reset circuit、Built-in power-on reset circuit"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "1.1mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Width" "2.4mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Operating Temperature" "-40℃~+65℃"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Luminous Intensity - B" "55mcd~75mcd"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Dominant Wavelength - B" "462nm~467nm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Luminous Intensity - G" "350mcd~500mcd"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Fixed-Frequency Pwm Mode" "2kHz"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Luminous Intensity - R" "120mcd~200mcd"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Length" "2.7mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Dominant Wavelength - G" "522nm~527nm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Quiescent Current" "0.6mA"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Transmission Delay" "300ns"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Dominant Wavelength - R" "618nm~623nm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		hide
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "2" smd rect
+		(at -1.05 0.65)
+		(size 1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "1" smd rect
+		(at -1.05 -0.65)
+		(size 1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "4" smd rect
+		(at 1.05 -0.65)
+		(size 1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "3" smd rect
+		(at 1.05 0.65)
+		(size 1 0.6)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(fp_line
+		(start 1.35 1.2)
+		(end -1.35 1.2)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.159 0.8255)
+		(end -2.159 0.4445)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.3495 0.635)
+		(end -1.9685 0.635)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.35 1.1811)
+		(end 1.35 1.2)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.35 -0.1189)
+		(end 1.35 0.1189)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.35 -1.2)
+		(end 1.35 -1.1811)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.35 1.1811)
+		(end -1.35 1.2)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.35 -0.1189)
+		(end -1.35 0.1189)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.35 -1.2)
+		(end -1.35 -1.1811)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.35 -1.2)
+		(end -1.35 -1.2)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts (xy 1.2065 -1.4605) (xy 1.8415 -1.4605) (xy 1.8415 -0.8255))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.905 -0.889) (xy -1.9253 -0.8791) (xy -1.938 -0.8585) (xy -1.9385 -0.4811) (xy -1.857 -0.5077) (xy -1.858 -0.8076))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.9065 -0.8888) (xy -1.765 -0.8888) (xy -1.6944 -0.8644) (xy -1.6441 -0.8136) (xy -1.6243 -0.7708) (xy -1.6027 -0.7078) (xy -1.6041 -0.601) (xy -1.6225 -0.5431) (xy -1.6455 -0.4998) (xy -1.6869 -0.4566) (xy -1.7673 -0.4284) (xy -1.9037 -0.4284) (xy -1.9239 -0.4354) (xy -1.9362 -0.457) (xy -1.9381 -0.4824) (xy -1.8567 -0.5074) (xy -1.7767 -0.5088) (xy -1.7382 -0.521) (xy -1.7118 -0.5464) (xy -1.6973 -0.5732) (xy -1.6831 -0.6198) (xy -1.6836 -0.6983) (xy -1.7123 -0.7698) (xy -1.7372 -0.7957) (xy -1.7739 -0.8065) (xy -1.8581 -0.8079))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.5434 -0.8869) (xy -1.5194 -0.8869) (xy -1.5029 -0.8817) (xy -1.486 -0.8587) (xy -1.4822 -0.4617) (xy -1.5058 -0.4297) (xy -1.5302 -0.4288) (xy -1.5584 -0.441) (xy -1.565 -0.4655) (xy -1.5641 -0.8267) (xy -1.5641 -0.8601) (xy -1.549 -0.8822))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.4106 -0.8882) (xy -1.3967 -0.888) (xy -1.3839 -0.8837) (xy -1.3649 -0.8672) (xy -1.1909 -0.603) (xy -1.1833 -0.8608) (xy -1.1782 -0.8773) (xy -1.1566 -0.8887) (xy -1.1325 -0.8837) (xy -1.1159 -0.8722) (xy -1.1083 -0.8468) (xy -1.1071 -0.4722) (xy -1.1147 -0.4442) (xy -1.1363 -0.429) (xy -1.1553 -0.4303) (xy -1.1756 -0.4392) (xy -1.3636 -0.7097) (xy -1.3636 -0.4646) (xy -1.3712 -0.4392) (xy -1.3903 -0.429) (xy -1.408 -0.429) (xy -1.4296 -0.4379) (xy -1.4411 -0.4582) (xy -1.4425 -0.8233) (xy -1.4425 -0.8591) (xy -1.4336 -0.8755) (xy -1.4331 -0.876) (xy -1.4223 -0.8839))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.524 -0.889) (xy 1.5037 -0.8791) (xy 1.491 -0.8585) (xy 1.4905 -0.4811) (xy 1.572 -0.5077) (xy 1.571 -0.8076))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.5225 -0.8888) (xy 1.664 -0.8888) (xy 1.7346 -0.8644) (xy 1.7849 -0.8136) (xy 1.8047 -0.7708) (xy 1.8263 -0.7078) (xy 1.8249 -0.601) (xy 1.8065 -0.5431) (xy 1.7835 -0.4998) (xy 1.7421 -0.4566) (xy 1.6617 -0.4284) (xy 1.5253 -0.4284) (xy 1.5051 -0.4354) (xy 1.4928 -0.457) (xy 1.4909 -0.4824) (xy 1.5723 -0.5074) (xy 1.6523 -0.5088) (xy 1.6908 -0.521) (xy 1.7172 -0.5464) (xy 1.7317 -0.5732) (xy 1.7459 -0.6198) (xy 1.7454 -0.6983) (xy 1.7167 -0.7698) (xy 1.6918 -0.7957) (xy 1.6551 -0.8065) (xy 1.5709 -0.8079))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.1461 -0.8956) (xy 1.16 -0.8954) (xy 1.1728 -0.891) (xy 1.1919 -0.8745) (xy 1.3659 -0.6104) (xy 1.3735 -0.8682) (xy 1.3786 -0.8847) (xy 1.4001 -0.8961) (xy 1.4243 -0.891) (xy 1.4408 -0.8796) (xy 1.4484 -0.8542) (xy 1.4497 -0.4796) (xy 1.4421 -0.4516) (xy 1.4205 -0.4364) (xy 1.4014 -0.4376) (xy 1.3811 -0.4465) (xy 1.1931 -0.717) (xy 1.1931 -0.4719) (xy 1.1855 -0.4465) (xy 1.1665 -0.4364) (xy 1.1487 -0.4364) (xy 1.1271 -0.4453) (xy 1.1157 -0.4656) (xy 1.1142 -0.8307) (xy 1.1142 -0.8664) (xy 1.1232 -0.8829) (xy 1.1237 -0.8834) (xy 1.1344 -0.8913))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 0.9456 -0.6534) (xy 0.9263 -0.6491) (xy 0.9084 -0.6331) (xy 0.9046 -0.6139) (xy 0.9089 -0.5941) (xy 0.9296 -0.5743) (xy 0.9954 -0.5734) (xy 0.9935 -0.5631) (xy 0.9837 -0.5485) (xy 0.955 -0.5184) (xy 1.0011 -0.4544) (xy 1.0448 -0.4953) (xy 1.0758 -0.556) (xy 1.0754 -0.6219) (xy 1.0599 -0.6454) (xy 1.034 -0.6534))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.0736 -0.7691) (xy 1.0519 -0.8186) (xy 1.0011 -0.8657) (xy 0.9498 -0.8891) (xy 0.8627 -0.8904) (xy 0.8098 -0.865) (xy 0.7659 -0.8195) (xy 0.7453 -0.7786) (xy 0.7202 -0.7093) (xy 0.7214 -0.6074) (xy 0.7456 -0.5409) (xy 0.7679 -0.4987) (xy 0.8134 -0.4522) (xy 0.8594 -0.4289) (xy 0.9475 -0.4289) (xy 1.0021 -0.454) (xy 0.9541 -0.5193) (xy 0.9313 -0.5074) (xy 0.8813 -0.5082) (xy 0.8594 -0.5191) (xy 0.8322 -0.5483) (xy 0.8167 -0.5806) (xy 0.8012 -0.621) (xy 0.8012 -0.6972) (xy 0.831 -0.7721) (xy 0.8579 -0.7993) (xy 0.8787 -0.8104) (xy 0.9351 -0.8089) (xy 0.9544 -0.7985) (xy 0.9862 -0.7711) (xy 1.0057 -0.7345) (xy 1.0189 -0.7236) (xy 1.0347 -0.721) (xy 1.0547 -0.7251) (xy 1.0644 -0.7327) (xy 1.0738 -0.7495))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 0.85 0.3999) (xy 0.8297 0.4098) (xy 0.817 0.4304) (xy 0.8165 0.8078) (xy 0.898 0.7812) (xy 0.897 0.4813))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 0.8484 0.4) (xy 0.99 0.4) (xy 1.0606 0.4245) (xy 1.1109 0.4753) (xy 1.1307 0.5181) (xy 1.1523 0.5811) (xy 1.1509 0.6879) (xy 1.1325 0.7458) (xy 1.1095 0.7891) (xy 1.0681 0.8323) (xy 0.9877 0.8605) (xy 0.8513 0.8605) (xy 0.831 0.8535) (xy 0.8188 0.8319) (xy 0.8169 0.8065) (xy 0.8983 0.7815) (xy 0.9783 0.7801) (xy 1.0168 0.7679) (xy 1.0432 0.7425) (xy 1.0577 0.7157) (xy 1.0719 0.6691) (xy 1.0714 0.5905) (xy 1.0427 0.519) (xy 1.0178 0.4932) (xy 0.9811 0.4824) (xy 0.8969 0.4809))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.1903 0.5893) (xy 1.1869 0.6012) (xy 1.1879 0.6604) (xy 1.1944 0.7024) (xy 1.2753 0.6899) (xy 1.2682 0.6503) (xy 1.2679 0.6086) (xy 1.1903 0.5876))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.2551 0.4266) (xy 1.3293 0.3985) (xy 1.3815 0.3998) (xy 1.4536 0.4279) (xy 1.5004 0.4927) (xy 1.5225 0.603) (xy 1.5205 0.6652) (xy 1.5038 0.7634) (xy 1.449 0.8396) (xy 1.3788 0.863) (xy 1.33 0.861) (xy 1.2591 0.8363) (xy 1.2043 0.7628) (xy 1.1943 0.7026) (xy 1.2752 0.6886) (xy 1.2863 0.7332) (xy 1.3074 0.77) (xy 1.3622 0.7825) (xy 1.4024 0.77) (xy 1.426 0.7335) (xy 1.441 0.6517) (xy 1.441 0.6085) (xy 1.4262 0.5277) (xy 1.4021 0.4924) (xy 1.3671 0.4784) (xy 1.3455 0.4782) (xy 1.3081 0.4919) (xy 1.2832 0.5295) (xy 1.2675 0.6087) (xy 1.1903 0.5882) (xy 1.2078 0.4972) (xy 1.2469 0.4401))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.7497 0.3883) (xy -1.77 0.3982) (xy -1.7827 0.4187) (xy -1.7832 0.7962) (xy -1.7016 0.7695) (xy -1.7027 0.4697))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.7512 0.3884) (xy -1.6096 0.3884) (xy -1.5391 0.4129) (xy -1.4887 0.4637) (xy -1.469 0.5065) (xy -1.4473 0.5695) (xy -1.4488 0.6763) (xy -1.4671 0.7341) (xy -1.4901 0.7774) (xy -1.5315 0.8207) (xy -1.612 0.8489) (xy -1.7484 0.8489) (xy -1.7686 0.8419) (xy -1.7808 0.8202) (xy -1.7827 0.7948) (xy -1.7013 0.7699) (xy -1.6214 0.7685) (xy -1.5828 0.7562) (xy -1.5565 0.7308) (xy -1.5419 0.704) (xy -1.5278 0.6575) (xy -1.5282 0.5789) (xy -1.5569 0.5074) (xy -1.5819 0.4815) (xy -1.6186 0.4707) (xy -1.7028 0.4693))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.372 0.395) (xy -1.3924 0.405) (xy -1.4051 0.4255) (xy -1.4055 0.803) (xy -1.324 0.7763) (xy -1.325 0.4765))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -1.3736 0.3952) (xy -1.232 0.3952) (xy -1.1614 0.4197) (xy -1.1111 0.4705) (xy -1.0914 0.5133) (xy -1.0697 0.5763) (xy -1.0711 0.6831) (xy -1.0895 0.7409) (xy -1.1125 0.7842) (xy -1.1539 0.8275) (xy -1.2344 0.8557) (xy -1.3708 0.8557) (xy -1.391 0.8486) (xy -1.4032 0.827) (xy -1.4051 0.8016) (xy -1.3237 0.7767) (xy -1.2438 0.7753) (xy -1.2052 0.763) (xy -1.1789 0.7376) (xy -1.1643 0.7108) (xy -1.1502 0.6642) (xy -1.1506 0.5857) (xy -1.1793 0.5142) (xy -1.2043 0.4883) (xy -1.2409 0.4775) (xy -1.3251 0.4761))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy -2.1673 0.3905) (xy -2.1513 0.3878) (xy -2.1359 0.3958) (xy -2.1218 0.4112) (xy -2.0102 0.7) (xy -1.9006 0.4125) (xy -1.8892 0.3958) (xy -1.8745 0.3912) (xy -1.8558 0.3912) (xy -1.8391 0.3985) (xy -1.8291 0.4132) (xy -1.8244 0.4279) (xy -1.8264 0.4473) (xy -1.9735 0.827) (xy -1.9828 0.8397) (xy -1.9942 0.8504) (xy -2.0149 0.8517) (xy -2.0269 0.8477) (xy -2.0396 0.8383) (xy -2.192 0.451) (xy -2.197 0.429) (xy -2.1933 0.4124) (xy -2.1801 0.3975))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "Cmts.User")
+	)
+	(fp_poly
+		(pts (xy 1.524 -1.27) (xy 1.778 -1.27) (xy 1.778 -1.016))
+		(stroke (width 0) (type solid))
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(fp_line
+		(start -2.73 -1.72)
+		(end 2.1 -1.72)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 2.1 -1.72)
+		(end 2.1 1.58)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 2.1 1.58)
+		(end -2.73 1.58)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -2.73 1.58)
+		(end -2.73 -1.72)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Q2e_Mainboard.3dshapes/WS2812C-2427.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

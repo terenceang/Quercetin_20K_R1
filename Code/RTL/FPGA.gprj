@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW2A-18C" pn="GW2A-LV18PG256C8/I7">gw2a18c-000</Device>
+    <FileList>
+        <File path="src/ddr3_memory_interface/ddr3_memory_interface.v" type="file.verilog" enable="1"/>
+        <File path="src/clk_gen.v" type="file.verilog" enable="1"/>
+        <File path="src/ddr3_port.v" type="file.verilog" enable="1"/>
+        <File path="src/input_controller.v" type="file.verilog" enable="1"/>
+        <File path="src/spi_frame.v" type="file.verilog" enable="1"/>
+        <File path="src/nsc_clock.v" type="file.verilog" enable="1"/>
+        <File path="src/a2_bus.v" type="file.verilog" enable="1"/>
+        <File path="src/a2_slots.v" type="file.verilog" enable="1"/>
+        <File path="src/ssc.v" type="file.verilog" enable="1"/>
+        <File path="src/grappler.v" type="file.verilog" enable="1"/>
+        <File path="src/z80_softcard.v" type="file.verilog" enable="1"/>
+        <File path="src/t80/tv80s.v" type="file.verilog" enable="1"/>
+        <File path="src/t80/tv80_core.v" type="file.verilog" enable="1"/>
+        <File path="src/t80/tv80_alu.v" type="file.verilog" enable="1"/>
+        <File path="src/t80/tv80_mcode.v" type="file.verilog" enable="1"/>
+        <File path="src/t80/tv80_reg.v" type="file.verilog" enable="1"/>
+        <File path="src/mockingboard.v" type="file.verilog" enable="1"/>
+        <File path="src/audio_mix.v" type="file.verilog" enable="1"/>
+        <File path="src/prodos_hd.v" type="file.verilog" enable="1"/>
+        <File path="src/disk2/disk2_card.v" type="file.verilog" enable="1"/>
+        <File path="src/disk2/disk2_store.v" type="file.verilog" enable="1"/>
+        <File path="src/video_generator.v" type="file.verilog" enable="1"/>
+        <File path="src/colorbar_gen.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_tmds_encoder.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_packet_ecc.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_packets.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_data_island.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_island_scheduler.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi/hdmi_tx.v" type="file.verilog" enable="1"/>
+        <File path="src/q2e.v" type="file.verilog" enable="1"/>
+        <File path="src/q2e.cst" type="file.cst" enable="1"/>
+        <File path="src/q2e.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>

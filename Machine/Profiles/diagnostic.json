@@ -1,0 +1,26 @@
+{
+  "name": "diagnostic",
+  "description": "Hardware diagnostics: RamWorks III 16MB, No-Slot Clock, Disk II in Slot 6, 1983 Diagnostic Card in Slot 7",
+  "clock": "nsc",
+  "slots": {
+    "1": "none",
+    "2": "none",
+    "3": "ramworks",
+    "4": "none",
+    "5": "none",
+    "6": "disk2",
+    "7": "diag"
+  },
+  "drives": {
+    "s6d1": "",
+    "s6d2": "",
+    "s7d1": "",
+    "s7d2": ""
+  },
+  "settings": {
+    "video": "off",
+    "scanlines": 0,
+    "speed": 0,
+    "ramworks": "16MB"
+  }
+}

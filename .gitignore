@@ -1,0 +1,119 @@
+# Prerequisites and OS Files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+env/
+venv/
+
+# PlatformIO & ESP-IDF
+.pio/
+Code/Firmware/.pio/
+Code/Firmware/include/fw_version.h
+
+# Local scratch output (rom_matrix captures, ad-hoc builds/screenshots)
+/build/
+Code/Firmware/include/wifi_creds.h
+Code/Firmware/sdkconfig.old
+Code/Firmware/sdkconfig.*.old
+Code/Firmware/sdkconfig.esp32*
+Code/Firmware/build/
+
+# Gowin EDA & FPGA build artifacts
+Code/RTL/impl/
+Code/RTL/build/
+Code/RTL/*.gprj.user
+Code/RTL/*.log
+Code/RTL/*.fs
+Code/RTL/*.bin
+Code/RTL/*.db
+Code/RTL/*.ppm
+
+# Node & Web UI
+Code/Web/node_modules/
+Code/Web/dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.claude/
+CLAUDE.md
+logs/
+
+# KiCad history and backups
+**/.history/
+**/.history_trim/
+**/.mcp-backups/
+*-backups/
+
+# KiCad / generator outputs
+Hardware/mainboard/*.zip
+*-backups/
+Hardware/mainboard/kicad/build/
+Hardware/mainboard/kicad/*.kicad_prl
+Hardware/mainboard/kicad/~*.lck
+Hardware/mainboard/kicad/fp-info-cache
+*.rpt
+
+# KiCad editor artifacts (any reference project under docs/)
+**/.history/
+**/*.kicad_prl
+
+# KiCad DRC output
+*_drc_violations.json
+*.dsn
+
+# Agent runtime local caches
+.gemini/
+
+# Release packages
+Release/roms/*
+!Release/roms/README.md
+!Release/Bundles/**
+!Release/README.md
+
+# Apple //e ROM dumps (Apple copyright, supplied locally) and Gowin build output.
+# The whole roms/ tree is ignored except its README, which says where each dump
+# comes from and what the simulator needs.
+Code/RTL/roms/*
+!Code/RTL/roms/README.md
+Code/RTL/build/
+Machine/ROMs/*
+!Machine/ROMs/README.md
+!Machine/ROMs/Diagnostic/
+Machine/ROMs/Diagnostic/*
+!Machine/ROMs/Diagnostic/README.md
+Machine/Disks/*
+!Machine/Disks/README.md
+*.dsk
+*.DSK
+*.po
+*.hdv
+*.2mg
+*.woz
+*.nib
+
+# Scratch scripts and temporary test files
+scratch/
+
+# Gowin output run from the repo root by mistake, and the sim screenshot
+/impl/
+sim_screen.ppm
+
+# Screen capture test files
+screenshot_*
+splash_preview.png

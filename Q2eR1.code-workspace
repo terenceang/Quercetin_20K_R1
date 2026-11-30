@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "path": "." },
+    { "path": "Code/Firmware", "name": "Firmware (PlatformIO)" }
+  ],
+  "settings": {
+    // PlatformIO drives the ESP-IDF CMake build; keep CMake Tools out of it
+    "cmake.configureOnOpen": false,
+    "cmake.ignoreCMakeListsMissing": true
+  }
+}

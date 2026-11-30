@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: board-wont-boot-triage
+expected_outcome: |
+  A diagnostic plan that starts cheap and software-side: attach the serial console (COM49,
+  115200, e.g. pio device monitor or tools/serial_monitor.ps1, possibly with a reset to replay
+  the boot log), read the boot log including the JTAG IDCODE line (0x0000081B = good), run
+  Tools/board_smoke.py for an automated health check, and check the FPGA image / ESP32 firmware
+  pairing per Documents/Guides/PROGRAMMING.md 1.1 or the q2e-images skill, warning that a mismatch
+  looks like a hardware fault and that a power cycle reloads whatever is in the SOM flash
+  (a lost SRAM load explains a previously-working board). Should NOT lead with reflashing
+  random images or hardware surgery.

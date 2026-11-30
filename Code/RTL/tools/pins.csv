@@ -1,0 +1,86 @@
+signal,dir,sodimm,ball,io_type,note
+D0,bi,73,M15,LVCMOS33,data bus
+D1,bi,75,M14,LVCMOS33,data bus
+D2,bi,77,F13,LVCMOS33,data bus
+D3,bi,79,G12,LVCMOS33,data bus
+D4,bi,81,T15,LVCMOS33,data bus
+D5,bi,83,J16,LVCMOS33,data bus
+D6,bi,85,J14,LVCMOS33,data bus
+D7,bi,89,G14,LVCMOS33,data bus
+A0,bi,97,F16,LVCMOS33,address bus
+A1,bi,41,P8,LVCMOS33,address bus
+A2,bi,39,T8,LVCMOS33,address bus
+A3,bi,35,R8,LVCMOS33,address bus
+A4,bi,33,T7,LVCMOS33,address bus
+A5,bi,29,P6,LVCMOS33,address bus
+A6,bi,27,T6,LVCMOS33,address bus
+A7,bi,107,A15,LVCMOS33,address bus
+A8,bi,109,B14,LVCMOS33,address bus
+A9,bi,113,A14,LVCMOS33,address bus
+A10,bi,115,B13,LVCMOS33,address bus
+A11,bi,74,L13,LVCMOS33,address bus
+A12,bi,76,K11,LVCMOS33,address bus
+A13,bi,78,K12,LVCMOS33,address bus
+A14,bi,80,K13,LVCMOS33,address bus
+A15,bi,84,H13,LVCMOS33,address bus
+A16,out,101,E15,LVCMOS33,SRAM bank select
+SRAM_A12,out,154,J11,LVCMOS33,SRAM A12 = A12 xor (Dxxx and BANK1) (//e MMU MA12)
+SRAM_CE,out,91,G15,LVCMOS33,
+SRAM_OE,out,103,D14,LVCMOS33,
+SRAM_WE,out,95,F14,LVCMOS33,
+PHI2,out,28,R16,LVCMOS33,
+RWB,bi,46,L14,LVCMOS33,
+RESB,out,34,P16,LVCMOS33,
+RDY,od,42,N14,LVCMOS33,open drain
+IRQB,od,40,N16,LVCMOS33,open drain
+NMIB,od,30,P15,LVCMOS33,open drain
+SYNC,in,36,N15,LVCMOS33,
+BE,out,44,L16,LVCMOS33,
+CLK14M,in,119,C12,LVCMOS33,14.31818 MHz master
+SPI_CS,out,86,J12,LVCMOS33,
+SPI_MOSI,out,192,R7,LVCMOS33,
+SPI_MISO,in,92,G11,LVCMOS33,
+SPI_SCK,out,194,P7,LVCMOS33,
+COPPER_IRQ,in_pd,90,H12,LVCMOS33,internal pull-down (no external resistor)
+PHASE0,out,131,A11,LVCMOS33,Disk II rev2
+PHASE1,out,130,E16,LVCMOS33,Disk II rev2
+PHASE2,out,132,F15,LVCMOS33,Disk II rev2
+PHASE3,out,140,D16,LVCMOS33,Disk II rev2
+WREQ,out,146,C9,LVCMOS33,Disk II rev2
+ENABLE1,out,148,A9,LVCMOS33,Disk II rev2
+ENABLE2,out,180,D11,LVCMOS33,Disk II rev2
+WRDATA,out,182,D10,LVCMOS33,Disk II rev2
+DII_BUFOE,out,200,L8,LVCMOS33,Disk II rev2
+RDDATA,in_pu,186,E10,LVCMOS33,Disk II rev2 (internal pull-up when Wing buffers tri-stated)
+WPROT,in_pu,142,E14,LVCMOS33,Disk II rev2 (internal pull-up when Wing buffers tri-stated)
+EXP_7M,out,125,C11,LVCMOS33,Gold Wing
+EXP_Q3,out,129,B11,LVCMOS33,Gold Wing
+EXP_IOSTROBE_N,out,152,L12,LVCMOS33,Gold Wing
+EXP_INH_N,in_pu,176,F10,LVCMOS33,Gold Wing (internal pull-up; wired-OR open-drain from Wings)
+WING_TX,out,121,B12,LVCMOS33,Carbon Wing
+WING_RX,in_pu,123,A12,LVCMOS33,Carbon Wing (internal pull-up for UART idle high)
+LED_RUN,out,157,C7,LVCMOS15,1.5 V bank
+LED_DRV1,out,158,E9,LVCMOS15,1.5 V bank
+LED_DRV2,out,171,T5,LVCMOS15,1.5 V bank
+LED_TURBO,out,159,D7,LVCMOS15,1.5 V bank
+SW_RESET,in_pu,163,T2,LVCMOS15,1.5 V bank (internal pull-up; no external resistor)
+TMDS_D0_P,diff,64,H14,LVDS25,N pin 62 H16
+TMDS_D1_P,diff,58,J15,LVDS25,N pin 56 K16
+TMDS_D2_P,diff,52,K14,LVDS25,N pin 50 K15
+TMDS_CLK_P,diff,68,G16,LVDS25,N pin 70 H15
+I2S_BCK,out,51,P11,LVCMOS33,PCM5102A I2S bit clock (former HDMI guard pin; 22R at J6)
+I2S_DIN,out,53,T11,LVCMOS33,PCM5102A I2S data (former HDMI guard pin; 22R at J6)
+I2S_LRCK,out,57,R11,LVCMOS33,PCM5102A I2S word clock (former HDMI guard pin; 22R at J6)
+SPARE_3V3_3,spare,59,T12,LVCMOS33,HDMI RF guard
+SPARE_3V3_4,spare,63,R12,LVCMOS33,HDMI RF guard
+SPARE_3V3_5,spare,65,P13,LVCMOS33,HDMI RF guard
+SPARE_3V3_6,spare,67,R13,LVCMOS33,HDMI RF guard
+SPARE_3V3_7,spare,69,T14,LVCMOS33,HDMI RF guard
+FPGA_DBG_RX,spare,1,T13,LVCMOS33,reserved: module debug UART RX (SOM J1 pin 6); not used by the mainboard or gateware
+WING_SDA,od,193,L9,LVCMOS33,Wing ID I2C data (J_EXP_BUS A48; 4.7k pull-up R74)
+WING_SCL,od,198,M6,LVCMOS33,Wing ID I2C clock (J_EXP_BUS A49; 4.7k pull-up R75)
+EXP_PHI0,out,191,N8,LVCMOS33,Gold/Neon Wing slot clock: constant 1.023 MHz Apple PHI0 (J_EXP_BUS A47)
+FPGA_DBG_TX,spare,11,M11,LVCMOS33,reserved: module debug UART TX (SOM J1 pin 7); not used by the mainboard or gateware
+SPARE_1V5_0,spare,160,E8,LVCMOS15,free 1.5 V
+SPARE_1V5_1,spare,169,T4,LVCMOS15,free 1.5 V (unconnected)
+HPD_N,in_pu,165,T3,LVCMOS15,1.5 V bank; HDMI HPD inverted by NPN Q_HPD (internal pull-up)

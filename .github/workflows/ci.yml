@@ -1,0 +1,139 @@
+name: ci
+
+# The gates this repository already has, run on every push:
+#   * the machine-readable mirrors and the generated artefacts (check_ssot.py,
+#     gen_cst.py, hdrom.py --check)
+#   * every simulation testbench (run_sim.py skips the ones whose inputs are not
+#     in the repository, so this works from a clean clone)
+#   * the Web UI's types, lint and embedded bundle
+#   * the firmware build
+#
+# Not covered here: Gowin synthesis and place-and-route.  That needs a licensed
+# EDA install, so the timing gate in Code/RTL/tools/build.ps1 stays a manual step
+# before flashing.  A green run here does not mean the bitstream meets timing.
+
+on:
+  # Every branch: the work happens on rev1 / rev1-developer / rev2, and a
+  # branch filter naming only main/master meant no gate ever ran on them.
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# A superseded push should not keep burning minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ssot:
+    name: mirrors and generated files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: pin, partition and protocol mirrors
+        run: python Tools/check_ssot.py
+      - name: pin constraints are up to date with pins.csv
+        run: |
+          python Code/RTL/tools/gen_cst.py
+          git diff --exit-code -- Code/RTL/src
+      - name: slot 7 ROM matches its assembly source
+        run: |
+          python -m pip install --quiet py65
+          python Code/RTL/tools/hdrom.py --check
+
+  sim:
+    name: simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Icarus Verilog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iverilog
+          iverilog -V | head -1
+      # tb_disk2 boots from a floppy image that no tracked generator used to
+      # produce; without this the bench SKIPs and the Disk II store goes
+      # unexercised.
+      - name: floppy image for tb_disk2
+        working-directory: Code/RTL
+        run: node tools/gen_sim_floppy.mjs
+      - name: testbenches
+        run: python Code/RTL/sim/run_sim.py
+
+  web:
+    name: web ui
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Code/Web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Code/Web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: types
+        run: npx tsc -b
+      - name: lint
+        run: npm run lint
+      - name: unit tests
+        run: node --test
+      # The standalone flasher shares src/ with the Web UI's update pane.
+      - name: standalone flasher types
+        working-directory: Code/WebFlasher
+        run: |
+          npm ci
+          npx tsc -b
+      - name: the committed bundle matches the source
+        run: |
+          npm run build
+          python scripts/export_to_mcu.py --check
+
+  firmware:
+    name: firmware build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The ESP-IDF toolchain is a few hundred MB on a cold cache, which is why
+      # this job caches ~/.platformio and is the slowest gate in the run.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('Code/Firmware/platformio.ini') }}
+          restore-keys: pio-${{ runner.os }}-
+      - name: install PlatformIO
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install platformio
+      # The Wi-Fi credentials come from .env, which is gitignored.  The pre-build
+      # hook needs the file to exist, so CI gives it empty values.
+      - name: placeholder Wi-Fi credentials
+        working-directory: Code/Firmware
+        run: cp .env.example .env
+      - name: build release
+        working-directory: Code/Firmware
+        run: pio run -e esp32-s3-wroom-1-n16r8
+      # The developer image is a first-class target: build it too, so its
+      # -DQ2E_DEBUGGER code paths cannot rot unnoticed.
+      - name: build developer
+        working-directory: Code/Firmware
+        run: pio run -e esp32-s3-wroom-1-n16r8-developer

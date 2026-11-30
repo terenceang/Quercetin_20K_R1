@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rtl-bitstream-flash
+expected_outcome: |
+  A runbook that: (1) builds with powershell -File Code/RTL/tools/build.ps1 -Top q2e producing
+  Code/RTL/impl/pnr/q2e.fs; (2) loads it via python Tools/fpga_sram_load.py with the
+  COM port, using --flash for the permanent install, with JP1 set to 1-2 for the ESP32 JTAG path;
+  (3) explains that a plain SRAM load (no --flash) is volatile and a fresh SRAM q2e image holds the
+  CPU in reset until the firmware boot sequence releases it, so a q2e change should be tested
+  through a real boot with --flash; (4) explains the fresh-clone build failure as the missing
+  Apple-copyright ROM hex files in Code/RTL/roms/ that are gitignored and must be supplied.
