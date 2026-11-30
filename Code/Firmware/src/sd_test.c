@@ -25,6 +25,11 @@ static const char *TAG = "copper_sd";
  * self-test row both call sd_test_run(), and only the first may mount. */
 static bool s_mounted = false;
 
+bool sd_test_mounted(void)
+{
+    return s_mounted;
+}
+
 esp_err_t sd_test_run(void)
 {
     /* Card-detect switch: input with pull-up, closes to GND (low = inserted). */

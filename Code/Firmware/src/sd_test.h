@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <stdbool.h>
 #include "esp_err.h"
 
 #ifdef __cplusplus
@@ -19,6 +20,11 @@ extern "C" {
  *        round-trip. Logs everything; ESP_OK = full pass.
  */
 esp_err_t sd_test_run(void);
+
+/**
+ * @brief True if /sdcard is currently mounted (J_SD1 mainboard microSD).
+ */
+bool sd_test_mounted(void);
 
 #ifdef __cplusplus
 }

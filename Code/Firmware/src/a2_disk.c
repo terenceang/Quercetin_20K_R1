@@ -25,6 +25,7 @@
 #include "a2_screencap.h"
 #include "a2_web_input.h"
 #include "rtc_test.h"
+#include "sd_test.h"
 #include "splash_hgr.h"
 #include "a2_rom.h"
 #include "splash_fb.h"
@@ -280,6 +281,7 @@ static uint8_t *s_fb;          /* NULL: the hi-res splash is in use */
 static StaticSemaphore_t s_fb_mux_buf;
 static SemaphoreHandle_t s_fb_mux;
 static portMUX_TYPE s_fb_init_mux = portMUX_INITIALIZER_UNLOCKED;
+static char s_splash_disk[40] = "";
 static char s_splash_net[32] = "CONNECTING...";
 static char s_splash_time[32] = "";
 
@@ -492,7 +494,7 @@ static void fb_qr_box(const char *payload, const char *const lines[3])
     static uint8_t qr[qrcodegen_BUFFER_LEN_FOR_VERSION(4)], tmp[sizeof qr];
     const int box = 29 * FB_QR_MOD, bottom = FB_IP_Y + 3 * FB_TXT_DY;
     fb_rect(FB_CLEAR_X, FB_QR_Y, FB_W - FB_CLEAR_X, bottom - FB_QR_Y, FB_BLACK);
-    if (payload && payload[0] && qrcodegen_encodeText(payload, tmp, qr, qrcodegen_Ecc_MEDIUM, 1, 4, qrcodegen_Mask_AUTO, true)) {
+    if (payload && payload[0] && qrcodegen_encodeText(payload, tmp, qr, qrcodegen_Ecc_LOW, 1, 4, qrcodegen_Mask_AUTO, true)) {
         const int n = qrcodegen_getSize(qr), m = box / (n + 4);
         const int x0 = FB_QR_X + (box - m * (n + 4)) / 2;
         for (int my = -2; my < n + 2; my++)
@@ -560,6 +562,7 @@ static bool fb_start(void)
     }
 
     /* 3. Status notes initial text (no NET: prefix) */
+    s_splash_disk[0] = '\0';
     snprintf(s_splash_net, sizeof s_splash_net, "CONNECTING...");
     s_splash_time[0] = '\0';
     fb_text(FB_LABEL_X, FB_NOTE_Y, s_splash_net, FB_FRAME);
@@ -2117,7 +2120,11 @@ esp_err_t a2_disk_init(void)
      * decision 30.  The release (a2_sys_run, in a2_disk_boot) is a genuine
      * cold start: the FPGA clears the warm-start vector while the CPU is
      * held, so the ROM rescans the slots whatever ran before. */
-    bool any_failed = false;
+    const bool sd_ok = sd_test_mounted();
+    bool any_failed = !sd_ok;
+    if (!sd_ok) {
+        ESP_LOGW(TAG, "No microSD card mounted in J_SD1: continuing boot with empty drives");
+    }
     a2_sys_hold();
     /* A ROM that is missing or bad gets its own screen first, splash or not.  Fatal:
      * it stays up and the boot does not release the CPU (a2_disk_boot). */
@@ -2128,6 +2135,7 @@ esp_err_t a2_disk_init(void)
         s_splash = true;
         splash_start();
         if (a2_rom_fail_count() > 0) a2_disk_splash_note(0, a2_rom_fail_line(0));
+        else if (!sd_ok)             a2_disk_splash_note(0, "NO SD CARD (J_SD1)");
     }
     for (int i = 0; i < 4; i++) {
         const int slot = i < 2 ? Q2E_SLOT_DISK2 : Q2E_SLOT_PRODOS_HD;
@@ -2211,12 +2219,12 @@ void a2_disk_splash_ap(const char *ssid, const char *pass, const char *ip)
 {
     fb_lock();
     if (!s_splash_on || !s_fb || !pass[0]) { fb_unlock(); return; }
-    char join[96], code[16];
+    char join[96], code[40];
     snprintf(join, sizeof join, "WIFI:T:WPA;S:%s;P:%s;;", ssid, pass);
-    snprintf(code, sizeof code, "CODE %s", pass);
+    snprintf(code, sizeof code, "%s", pass);
     const char *lines[3] = { ssid, code, ip };
     fb_qr_box(join, lines);
-    ESP_LOGI(TAG, "Splash shows the access point \"%s\"", ssid);
+    ESP_LOGI(TAG, "Splash shows the access point \"%s\" (pass \"%s\")", ssid, pass);
     s_ip_tick = xTaskGetTickCount();
     fb_unlock();
 }
@@ -2297,20 +2305,28 @@ void a2_disk_splash_note(int bar, const char *text)
 {
     fb_lock();
     if (!s_fb) { fb_unlock(); return; }
-    if (bar == 1) {
+    if (bar == 0) {
+        snprintf(s_splash_disk, sizeof s_splash_disk, "%s", text ? text : "");
+    } else if (bar == 1) {
         snprintf(s_splash_net, sizeof s_splash_net, "%s", text ? text : "");
     } else if (bar == 2) {
         snprintf(s_splash_time, sizeof s_splash_time, "%s", text ? text : "");
     }
-    char line[96];
-    if (s_splash_time[0]) {
+    char line[128];
+    if (s_splash_disk[0]) {
+        if (s_splash_net[0]) {
+            snprintf(line, sizeof line, "%s | %s", s_splash_disk, s_splash_net);
+        } else {
+            snprintf(line, sizeof line, "%s", s_splash_disk);
+        }
+    } else if (s_splash_time[0]) {
         snprintf(line, sizeof line, "%s  %s", s_splash_net, s_splash_time);
     } else {
         snprintf(line, sizeof line, "%s", s_splash_net);
     }
     if (strlen(line) > FB_NOTE_CHARS) line[FB_NOTE_CHARS] = '\0';
     fb_rect(FB_LABEL_X, FB_NOTE_Y, FB_CLEAR_X - 10 - FB_LABEL_X, 16, FB_BLACK);
-    fb_text(FB_LABEL_X, FB_NOTE_Y, line, FB_FRAME);
+    fb_text(FB_LABEL_X, FB_NOTE_Y, line, s_splash_disk[0] ? FB_ORANGE : FB_FRAME);
     fb_send_lines(FB_NOTE_Y, FB_NOTE_Y + 16);
     fb_unlock();
 }
@@ -2346,9 +2362,13 @@ void a2_disk_boot(void)
     // Applesoft BASIC ']' prompt.
     vTaskDelay(pdMS_TO_TICKS(150));
     if (s_ip_tick) {    /* leave the address up long enough to read or scan */
-        const TickType_t up = xTaskGetTickCount() - s_ip_tick, hold = pdMS_TO_TICKS(SPLASH_IP_HOLD_MS);
+        const TickType_t up = xTaskGetTickCount() - s_ip_tick;
+        const TickType_t hold = pdMS_TO_TICKS((!sd_test_mounted() && !a2_rom_fatal()) ? 5000 : SPLASH_IP_HOLD_MS);
         if (up < hold) vTaskDelay(hold - up);
         s_ip_tick = 0;
+    } else if (!sd_test_mounted() && !a2_rom_fatal()) {
+        /* Hold splash 5 s so the user clearly sees "NO SD CARD (J_SD1)" before BASIC boots. */
+        vTaskDelay(pdMS_TO_TICKS(5000));
     }
     /* The No-Slot Clock must hold the battery-backed time before the ROM scan
      * can knock on it, so push it while the CPU is still held in reset. */

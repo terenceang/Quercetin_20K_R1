@@ -42,6 +42,7 @@
 #include "a2_live.h"
 #include "board_cfg.h"
 #include "wifi_ntp.h"
+#include "copper_defaults.h"
 #include "lwip/sockets.h"
 #include "q2e_protocol.h"
 #include "rtc_test.h"
@@ -1039,6 +1040,111 @@ static esp_err_t api_http_handler(httpd_req_t *req)
     return err;
 }
 
+/* Lightweight mobile-first Wi-Fi Setup page for the SoftAP Captive Portal (/setup).
+ * Loads instantly inside iOS/Android Captive Network Assistant without the 300 KB Web UI. */
+static const char k_setup_html[] =
+    "<!doctype html><html><head><meta charset=utf-8>"
+    "<meta name=viewport content='width=device-width,initial-scale=1'>"
+    "<title>Quercetin //e Wi-Fi Setup</title>"
+    "<style>"
+    "*{box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif}"
+    "body{margin:0;background:#111418;color:#e6edf3;padding:16px;max-width:460px;margin:auto}"
+    "h1{font-size:20px;margin:6px 0 4px;color:#58d68d}p.sub{margin:0 0 16px;color:#8b949e;font-size:13px}"
+    ".card{background:#1b2028;border:1px solid #2d3542;border-radius:10px;padding:14px;margin-bottom:14px}"
+    "label{display:block;font-size:12px;color:#9da7b3;margin:8px 0 4px}"
+    "input[type=text],input[type=password]{width:100%;padding:10px;border-radius:7px;border:1px solid #353f4f;background:#0f1318;color:#fff;font-size:15px}"
+    ".row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}"
+    "button{background:#2ea043;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer;width:100%}"
+    "button.sec{background:#2d3542;width:auto;padding:7px 12px;font-size:13px}"
+    "button:disabled{opacity:.55}"
+    ".net{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:7px;cursor:pointer;border:1px solid transparent;margin-top:6px;background:#131820}"
+    ".net:hover,.net.sel{border-color:#58d68d;background:#17221d}"
+    ".sig{font-size:12px;color:#8b949e}"
+    "#st{margin-top:10px;font-size:13px;padding:10px;border-radius:7px;display:none}"
+    ".ok{display:block!important;background:#163022;color:#7ee787;border:1px solid #2ea043}"
+    ".err{display:block!important;background:#35191c;color:#ff8b8b;border:1px solid #da3633}"
+    ".info{display:block!important;background:#1a2636;color:#79c0ff;border:1px solid #388bfd}"
+    "a{color:#58a6ff;text-decoration:none;font-size:13px}"
+    "</style></head><body>"
+    "<h1>Quercetin //e 20K</h1>"
+    "<p class=sub>Connect your Apple //e to your Wi-Fi network</p>"
+    "<div class=card>"
+    "<div class=row style='margin-top:0'><strong style='font-size:14px'>Nearby Wi-Fi Networks</strong>"
+    "<button class=sec id=scanBtn onclick='scan()'>Rescan</button></div>"
+    "<div id=list style='margin-top:6px;font-size:13px;color:#8b949e'>Scanning...</div>"
+    "</div>"
+    "<div class=card>"
+    "<label for=ssid>Wi-Fi Network (SSID)</label>"
+    "<input id=ssid type=text maxlength=32 placeholder='Tap a network above or type name'>"
+    "<label for=pass>Password (leave blank for open network)</label>"
+    "<input id=pass type=password maxlength=63 placeholder='Wi-Fi password'>"
+    "<div class=row><label style='margin:0;display:flex;align-items:center;gap:6px;cursor:pointer'>"
+    "<input type=checkbox onchange=\"document.getElementById('pass').type=this.checked?'text':'password'\"> Show password</label></div>"
+    "<div style='margin-top:14px'><button id=goBtn onclick='join()'>Connect &amp; Save</button></div>"
+    "<div id=st></div>"
+    "</div>"
+    "<div style='text-align:center;margin-top:8px'><a href='/'>Open Full Apple //e Web UI</a></div>"
+    "<script>"
+    "function msg(c,t){var e=document.getElementById('st');e.className=c;e.textContent=t;}"
+    "function esc(s){return s.replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c];});}"
+    "function pick(s,el){document.getElementById('ssid').value=s;"
+    "document.querySelectorAll('.net').forEach(function(n){n.classList.remove('sel');});"
+    "if(el)el.classList.add('sel');document.getElementById('pass').focus();}"
+    "function scan(){var b=document.getElementById('scanBtn'),l=document.getElementById('list');"
+    "b.disabled=true;l.textContent='Scanning nearby networks...';"
+    "fetch('/api/wifi/scan').then(function(r){if(!r.ok)throw new Error('Busy');return r.json();}).then(function(a){"
+    "var m={};a.forEach(function(x){if(x.ssid&&(!m[x.ssid]||x.rssi>m[x.ssid].rssi))m[x.ssid]=x;});"
+    "var u=Object.values(m).sort(function(x,y){return y.rssi-x.rssi;});"
+    "if(!u.length){l.textContent='No networks found. Tap Rescan.';return;}"
+    "l.innerHTML='';u.forEach(function(x){var d=document.createElement('div');d.className='net';"
+    "var s1=document.createElement('span');s1.textContent=(x.auth?'\\uD83D\\uDD12 ':'')+x.ssid;"
+    "var s2=document.createElement('span');s2.className='sig';s2.textContent=x.rssi+' dBm';"
+    "d.appendChild(s1);d.appendChild(s2);d.onclick=function(){pick(x.ssid,d);};l.appendChild(d);});"
+    "}).catch(function(){l.textContent='Scan busy - tap Rescan.';}).finally(function(){b.disabled=false;});}"
+    "var poller=null;"
+    "function join(){var s=document.getElementById('ssid').value.trim(),p=document.getElementById('pass').value;"
+    "if(!s){msg('err','Please enter or select a Wi-Fi network.');return;}"
+    "var b=document.getElementById('goBtn');b.disabled=true;msg('info','Connecting to '+s+'...');"
+    "fetch('/api/wifi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid:s,password:p})})"
+    ".then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});}).then(function(res){"
+    "if(!res.ok){msg('err',res.d.error||'Failed to start connection');b.disabled=false;return;}"
+    "var tries=0;if(poller)clearInterval(poller);"
+    "poller=setInterval(function(){tries++;fetch('/api/wifi').then(function(r){return r.json();}).then(function(w){"
+    "if(w.connected&&w.ip&&w.ip!=='0.0.0.0'){clearInterval(poller);b.disabled=false;"
+    "var e=document.getElementById('st');e.className='ok';"
+    "e.innerHTML='Connected to '+esc(w.ssid)+'!<br>IP: <strong>'+esc(w.ip)+'</strong> (saved to board)<br><a href=\"http://'+esc(w.ip)+'/\">Open http://'+esc(w.ip)+'/</a>';}"
+    "else if(w.error&&tries>2){clearInterval(poller);b.disabled=false;msg('err','Failed: '+w.error);}"
+    "else if(tries>=20){clearInterval(poller);b.disabled=false;msg('err','Timed out joining '+s+'. Check password and try again.');}"
+    "}).catch(function(){});},1500);"
+    "}).catch(function(){msg('err','Request failed - check connection to Apple2e-Q20K.');b.disabled=false;});}"
+    "scan();"
+    "</script></body></html>";
+
+static esp_err_t setup_get_handler(httpd_req_t *req)
+{
+    httpd_resp_set_type(req, "text/html; charset=utf-8");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    httpd_resp_send(req, k_setup_html, HTTPD_RESP_USE_STRLEN);
+    return ESP_OK;
+}
+
+/* Captive portal redirect while SoftAP is up: iOS (/hotspot-detect.html),
+ * Android (/generate_204), Windows (/connecttest.txt) and unknown non-API URLs
+ * redirect straight to http://192.168.4.1/setup so the Wi-Fi setup UI opens automatically. */
+static esp_err_t captive_404_handler(httpd_req_t *req, httpd_err_code_t err)
+{
+    (void)err;
+    if (wifi_ntp_ap_pass()[0] != '\0' && strncmp(req->uri, "/api/", 5) != 0) {
+        httpd_resp_set_status(req, "302 Found");
+        httpd_resp_set_hdr(req, "Location", "http://" COPPER_AP_IP "/setup");
+        httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+        httpd_resp_send(req, NULL, 0);
+        return ESP_OK;
+    }
+    httpd_resp_send_err(req, HTTPD_404_NOT_FOUND, "Not found");
+    return ESP_FAIL;
+}
+
 esp_err_t a2_web_server_start(void)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
@@ -1058,6 +1164,7 @@ esp_err_t a2_web_server_start(void)
 
     static const httpd_uri_t routes[] = {
         { .uri = "/",                  .method = HTTP_GET,    .handler = root_get_handler },
+        { .uri = "/setup",             .method = HTTP_GET,    .handler = setup_get_handler },
         { .uri = "/retro",             .method = HTTP_GET,    .handler = retro_get_handler },
         { .uri = "/api/disks/upload",  .method = HTTP_POST,   .handler = disks_upload_post_handler },
         { .uri = "/api/splash",        .method = HTTP_POST,   .handler = splash_upload_post_handler },
@@ -1081,6 +1188,7 @@ esp_err_t a2_web_server_start(void)
         }
     }
 
+    httpd_register_err_handler(s_httpd, HTTPD_404_NOT_FOUND, captive_404_handler);
     ESP_LOGI(TAG, "Apple //e Web & REST Server started on port 80");
     return ESP_OK;
 }

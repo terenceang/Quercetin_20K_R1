@@ -758,11 +758,11 @@ def check_profile_mirrors():
 
 
 def check_selftest_ssot():
-    """Verify self-test protocol & signal-generator parity across RTL, Firmware, and Tools:
+    """Verify self-test protocol & signal-generator parity across RTL, Firmware, and Release:
     1. selftest_link.v LEN == selftest.c #define LEN
     2. selftest.v status_a bit order == selftest.c ST_* bitmasks
     3. selftest_video.v STAGE_* == selftest.c STAGE_*
-    4. cpu_siggen.v mode count (0..4, Mode 0 = OFF) == selftest_menu.py SCOPE_TABLE_CPU
+    4. cpu_siggen.v mode count (0..4, Mode 0 = OFF) == Release/Q2e-Flasher.ps1 ScopeTableCpu
     """
     errors = []
     link_v = open(os.path.join(ROOT, 'Code', 'RTL', 'src', 'selftest_link.v'), encoding='utf-8').read()
@@ -770,7 +770,7 @@ def check_selftest_ssot():
     vid_v = open(os.path.join(ROOT, 'Code', 'RTL', 'src', 'selftest_video.v'), encoding='utf-8').read()
     sg_v = open(os.path.join(ROOT, 'Code', 'RTL', 'src', 'cpu_siggen.v'), encoding='utf-8').read()
     st_c = open(os.path.join(ROOT, 'Code', 'Firmware', 'src', 'selftest.c'), encoding='utf-8').read()
-    menu_py = open(os.path.join(ROOT, 'Tools', 'selftest_menu.py'), encoding='utf-8').read()
+    flasher_ps1 = open(os.path.join(ROOT, 'Release', 'Q2e-Flasher.ps1'), encoding='utf-8').read()
 
     # 1. Frame length LEN
     m_vl = re.search(r'parameter\s+LEN\s*=\s*(\d+)', link_v)
@@ -801,13 +801,8 @@ def check_selftest_ssot():
     m_max = re.search(r'mode\s*==\s*3\'d(\d+)', sg_v)
     if not m_max or int(m_max.group(1)) != 4:
         errors.append(f"selftest: cpu_siggen.v max mode expected 4 (5 modes 0..4), found {m_max.group(1) if m_max else None}")
-    if 'Mode 0 (default) : OFF' not in menu_py or 'Mode 4' not in menu_py:
-        errors.append("selftest: Tools/selftest_menu.py SCOPE_TABLE_CPU does not match 5-mode cpu_siggen.v (Mode 0 = OFF .. Mode 4)")
-    ps1_path = os.path.join(ROOT, 'Release', 'SelfTest', 'Run-SelfTest.ps1')
-    if os.path.exists(ps1_path):
-        ps1_txt = open(ps1_path, encoding='utf-8').read()
-        if 'Mode 0 (default) : OFF' not in ps1_txt or 'Mode 4' not in ps1_txt:
-            errors.append("selftest: Release/SelfTest/Run-SelfTest.ps1 ScopeTableCpu does not match 5-mode cpu_siggen.v")
+    if 'Mode 0 (default) : OFF' not in flasher_ps1 or 'Mode 4' not in flasher_ps1:
+        errors.append("selftest: Release/Q2e-Flasher.ps1 ScopeTableCpu does not match 5-mode cpu_siggen.v (Mode 0 = OFF .. Mode 4)")
     return errors
 
 

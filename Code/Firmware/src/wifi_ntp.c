@@ -18,6 +18,7 @@
 #include "freertos/event_groups.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "lwip/sockets.h"
 
 #include "wifi_creds.h"
 #include "copper_defaults.h"
@@ -56,6 +57,7 @@ static volatile bool s_associated;   /* joined the network (with or without an a
 static volatile bool s_go_off, s_go_saved, s_save;
 static char s_error[96];
 static bool s_ap_up;                /* the board's own access point is on */
+static bool s_dns_running;          /* captive portal DNS responder active while AP is up */
 static bool s_task_running;         /* the Wi-Fi task owns the semaphores */
 
 static char s_ap_pass[32] = "";
@@ -378,6 +380,69 @@ static void scan_and_report(void)
  * passphrase is the board's code (board_cfg_token), shown on the boot splash
  * with a join QR, so a phone on it reaches the Web UI with no typing
  * (a2_web_input.c lets it in).  Stays up until the next boot. */
+/* Minimal captive-portal DNS responder (UDP port 53): answers every A-record
+ * query with 192.168.4.1 while the setup SoftAP is active so iOS/Android/Windows
+ * automatically pop open http://192.168.4.1/ upon joining Apple2e-Q20K. */
+static void captive_dns_task(void *arg)
+{
+    int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    if (sock < 0) {
+        s_dns_running = false;
+        vTaskDelete(NULL);
+        return;
+    }
+    struct timeval tv = { .tv_sec = 1, .tv_usec = 0 };
+    setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+    struct sockaddr_in addr = {
+        .sin_family = AF_INET,
+        .sin_port = htons(53),
+        .sin_addr.s_addr = htonl(INADDR_ANY),
+    };
+    if (bind(sock, (struct sockaddr *)&addr, sizeof addr) < 0) {
+        close(sock);
+        s_dns_running = false;
+        vTaskDelete(NULL);
+        return;
+    }
+
+    uint8_t buf[512];
+    while (s_ap_up) {
+        struct sockaddr_in from;
+        socklen_t from_len = sizeof from;
+        int n = recvfrom(sock, buf, sizeof buf - 16, 0, (struct sockaddr *)&from, &from_len);
+        if (n < 12 || (buf[2] & 0x80)) continue;  /* ignore timeouts & non-queries */
+        /* Skip question section (QNAME + QTYPE + QCLASS) to append answer cleanly. */
+        int pos = 12;
+        while (pos < n && buf[pos] != 0) {
+            if ((buf[pos] & 0xC0) == 0xC0) { pos += 2; break; }
+            pos += 1 + buf[pos];
+        }
+        if (pos < n && buf[pos] == 0) pos++;
+        pos += 4; /* QTYPE + QCLASS */
+        if (pos > n || pos + 16 > (int)sizeof buf) continue;
+
+        buf[2] = 0x81; buf[3] = 0x80;             /* standard response, no error */
+        buf[6] = 0x00; buf[7] = 0x01;             /* ANCOUNT = 1 */
+        buf[8] = 0x00; buf[9] = 0x00;             /* NSCOUNT = 0 */
+        buf[10] = 0x00; buf[11] = 0x00;           /* ARCOUNT = 0 */
+        uint8_t ans[16] = {
+            0xC0, 0x0C,                           /* name pointer to offset 12 */
+            0x00, 0x01,                           /* TYPE A */
+            0x00, 0x01,                           /* CLASS IN */
+            0x00, 0x00, 0x00, 0x3C,               /* TTL 60 s */
+            0x00, 0x04,                           /* RDLENGTH 4 */
+            0, 0, 0, 0
+        };
+        const uint32_t ap_ip = ipaddr_addr(COPPER_AP_IP);
+        memcpy(ans + 12, &ap_ip, 4);
+        memcpy(buf + pos, ans, sizeof ans);
+        sendto(sock, buf, pos + sizeof ans, 0, (struct sockaddr *)&from, from_len);
+    }
+    close(sock);
+    s_dns_running = false;
+    vTaskDelete(NULL);
+}
+
 static void ap_up(void)
 {
     if (s_ap_up) return;
@@ -388,6 +453,11 @@ static void ap_up(void)
             .channel = 1,
             .max_connection = 4,
             .authmode = WIFI_AUTH_WPA2_PSK,
+            .beacon_interval = 100,
+            .pmf_cfg = {
+                .capable = true,
+                .required = false,
+            },
         },
     };
     if (strlen(board_cfg_token()) >= 8) {
@@ -398,7 +468,14 @@ static void ap_up(void)
     snprintf((char *)ap.ap.password, sizeof ap.ap.password, "%s", s_ap_pass);
     if (esp_wifi_set_mode(WIFI_MODE_APSTA) == ESP_OK && esp_wifi_set_config(WIFI_IF_AP, &ap) == ESP_OK) {
         s_ap_up = true;
-        ESP_LOGI(TAG, "Access point \"%s\" up (WPA2, the board's code)", COPPER_AP_SSID);
+        if (!s_dns_running) {
+            s_dns_running = true;
+            if (xTaskCreate(captive_dns_task, "captive_dns", 3072, NULL, 3, NULL) != pdPASS) {
+                s_dns_running = false;
+            }
+        }
+        ESP_LOGI(TAG, "Access point \"%s\" up (WPA2, pass=\"%s\", ip=%s, captive portal active)",
+                 COPPER_AP_SSID, s_ap_pass, COPPER_AP_IP);
     } else {
         ESP_LOGE(TAG, "Access point did not start");
     }
