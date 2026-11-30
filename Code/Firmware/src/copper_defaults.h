@@ -11,8 +11,9 @@
 
 /* SoftAP fallback identity (also reported by GET /api/wifi and the console's
  * `wifi`; ESP-IDF's own default address for the AP is 192.168.4.1). */
-#define COPPER_AP_SSID      "Apple2e-Q20K"
-#define COPPER_AP_IP        "192.168.4.1"
+#define COPPER_AP_SSID       "Apple2e-Q20K"
+#define COPPER_AP_IP         "192.168.4.1"
+#define COPPER_MDNS_HOSTNAME "quercetin"
 
 /* The RTC stores local time; system time from SNTP is UTC.  RTC_TZ_HOURS is
  * used when the boot sequence and the API both fall back to a timezone.

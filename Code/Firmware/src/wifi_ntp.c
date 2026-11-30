@@ -19,6 +19,7 @@
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "lwip/sockets.h"
+#include "mdns.h"
 
 #include "wifi_creds.h"
 #include "copper_defaults.h"
@@ -481,6 +482,21 @@ static void ap_up(void)
     }
 }
 
+static void mdns_start_once(void)
+{
+    static bool started = false;
+    if (started) return;
+    if (mdns_init() != ESP_OK) {
+        ESP_LOGW(TAG, "mDNS init failed");
+        return;
+    }
+    mdns_hostname_set(COPPER_MDNS_HOSTNAME);
+    mdns_instance_name_set("Quercetin //e 20K");
+    mdns_service_add("Quercetin //e Web UI", "_http", "_tcp", 80, NULL, 0);
+    started = true;
+    ESP_LOGI(TAG, "mDNS active: http://%s.local/", COPPER_MDNS_HOSTNAME);
+}
+
 static void wifi_ntp_task(void *arg)
 {
     s_result = ESP_FAIL;
@@ -522,6 +538,7 @@ static void wifi_ntp_task(void *arg)
     ESP_ERROR_CHECK(esp_wifi_start());
     /* Board is USB/mains-powered; disable modem sleep to avoid beacon-interval latency spikes. */
     esp_wifi_set_ps(WIFI_PS_NONE);
+    mdns_start_once();
     scan_and_report();
 
     /* Association on a mesh can be refused transiently (band steering):

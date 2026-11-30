@@ -1,4 +1,14 @@
 dependencies:
+  espressif/mdns:
+    component_hash: 2fa43caa78cc170842255bc7bf71f306bc815cae12e9496bfb12372423019ac7
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.15.1
   espressif/usb:
     component_hash: 5bcbf1bde509faef0750bbae5595b38e91cbbbd9aa0e3d308be64f9279b78aa0
     dependencies:
@@ -45,8 +55,9 @@ dependencies:
       type: idf
     version: 6.1.0
 direct_dependencies:
+- espressif/mdns
 - espressif/usb
 - espressif/usb_host_hid
-manifest_hash: 9c3d12ad0c96c462dc86c4e5466d2213e4dd921b5409a5e8679da1abf4c2bd46
+manifest_hash: cb9274726771564947da6f30ef85a120d3a530e270f04e0852afc718c441374b
 target: esp32s3
 version: 3.0.0
