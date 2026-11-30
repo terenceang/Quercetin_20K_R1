@@ -1,6 +1,6 @@
 # Tools
 
-Repository-wide scripts for machine profiles, bundling, flashing, SSOT verification, and hardware-in-the-loop bench testing.
+Repository-wide scripts for machine profiles, bundling, flashing, and SSOT verification.
 
 > **Note:** Scripts that interact with the board over USB serial (`pyserial`) can be run with PlatformIO's Python (`%USERPROFILE%\.platformio\penv\Scripts\python.exe`) or any Python with `pyserial` installed. Domain-specific build/generation scripts live in `Code/RTL/tools/`, `Code/Firmware/tools/`, and `Code/Web/scripts/`. End users on Windows can use the standalone zero-Python launcher at `Release/Q2e-Flasher.bat`.
 
@@ -27,26 +27,7 @@ Repository-wide scripts for machine profiles, bundling, flashing, SSOT verificat
 | `send_cmd.py` | Send a single serial console command to the board (`python Tools/send_cmd.py <cmd> [COMx]`) |
 | `serial_monitor.ps1` | Headless timestamped serial console monitor |
 
-## 3. Verification & Bench Tests
+## 3. Verification
 | Script | Purpose |
 | :--- | :--- |
 | `check_ssot.py` | Cross-check all 16 SSOT mirrors (pins, partitions, SPI protocol, CSTs, ROMs, cards, profiles, and self-test) |
-| `test_slot_profile_create.py` | Unit tests for `slot_profile.py` (read-only presets, required ROM checks, toolchain save-gating) |
-| `board_smoke.py` | Bench smoke test (status, screen text, mounted drives, head track, BASIC commands) |
-| `disk_smoke.py` | Full Disk II + ProDOS HD + Floating Bus (`Fidelity.woz`) bench smoke test |
-| `disk_titles.py` | Boot a list of slot-6 images and capture screens/text for review |
-| `reset_matrix.py` | Cold/warm reset matrix across BASIC, DOS 3.3, ProDOS, and MECC |
-| `rom_matrix.py` | End-to-end ROM set matrix (`enhanced`, `original`, UK/DE variants) |
-| `speak_test.py` | Mockingboard SSI-263 speech bench test |
-| `test_all_profiles.py` | Master verification suite across all profiles (`validate`, `fw`, `rtl`, `bundle`, `hardware`) |
-| `test_api.py` | Verify REST API parity between USB serial and HTTP |
-| `test_screencap.py` | Verify ESP32 screen capture pixels against an independent render |
-| `test_transfer.py` | Stress-test USB file transfers against packet loss/corruption |
-| `test_wifi.py` | Test Wi-Fi connect/disconnect/reconnect and NVS persistence |
-| `run_all_graphics_tests.py` | Run graphics mode captures over USB serial (`python Tools/run_all_graphics_tests.py [COMx]`) |
-
-## 4. Disk Image Generators
-| Script | Purpose |
-| :--- | :--- |
-| `gen_fidelity_disk.py` | Generate `Machine/Disks/Fidelity.dsk` floating-bus board gate |
-| `gen_fidelity_woz.mjs` | Convert `Fidelity.dsk` to `Machine/Disks/Fidelity.woz` for slot 6 |
