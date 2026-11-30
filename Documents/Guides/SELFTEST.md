@@ -41,10 +41,10 @@ powershell -ExecutionPolicy Bypass -File Code/RTL/tools/build.ps1 -Top selftest
 pio run -d Code/Firmware -e esp32-s3-wroom-1-n16r8-selftest
 ```
 
-### 3. Flash & Run Self-Test (End-User Windows Script)
-Double-click **`Release\SelfTest\Run-SelfTest.bat`** (self-contained Windows PowerShell script — zero Python required for Wi-Fi OTA flashing, serial log capture + PASS/FAIL summary, or deliberate SRAM troubleshooting).
+### 3. Flash & Run Self-Test (End-User Windows Tool)
+Double-click **`Release\Q2e-Flasher.bat`** (standalone zero-Python Windows tool using `Release\flash_bundle.exe`) → **`[6]`** to flash `q2e_bundle_selftest.zip` over USB-C, **`[7]`** to capture the self-test log + PASS/FAIL + `[SOM CHECK]` summary, or **`[8]`** for the deliberate SRAM troubleshooting sub-menu.
 
-Alternatively, flash `Release/SelfTest/q2e_bundle_selftest.zip` using the exact same bundle method as Apple //e profiles (**Web UI** over Wi-Fi, **WebFlasher** over USB-C, or CLI):
+Alternatively, flash `Release/SelfTest/q2e_bundle_selftest.zip` using **WebFlasher** (USB-C in Chrome/Edge), **Web UI** (Wi-Fi OTA from a running Apple //e), or CLI:
 ```powershell
 # Over USB-C:
 python Tools/flash_bundle.py --bundle Release/SelfTest/q2e_bundle_selftest.zip --port COM49
@@ -61,7 +61,8 @@ python Tools/flash_bundle.py --bundle Release/SelfTest/q2e_bundle_selftest.zip -
 | :--- | :--- | :--- | :--- |
 | **Intro** | HDMI Audio/Video | 720x480p60 Colorbar + tones | 8 vertical color bars, active liveness indicator, 1 kHz on HDMI, ~442/884 Hz on the PCM5102A (by ear) |
 | **Intro** | Splash Screen | Quercetin //e System Credentials Banner | Visual credentials card, double border, version & clock specifications |
-| **FPGA** | FPGA ID | JTAG IDCODE query via U9 | `0x0000081B` (Gowin GW2A-LV18PG256C8) |
+| **FPGA** | FPGA ID | JTAG IDCODE (`0x11`) & USERCODE (`0x13`) via U9 | `0x0000081B` (GW2A-18) + bitstream USERCODE |
+| **FPGA** | SOM Flash ID | JTAG SPI passthrough (`0x16`): JEDEC (`0x9F`) + Unique ID (`0x4B`) | 3-byte JEDEC ID + 64-bit factory-unique SOM flash UID (`[INFO]`) |
 | **FPGA** | SPI Link | 5,000 frames (960 KB) at 28.6 MHz | Bidirectional frame integrity, 0 bad words, >2,000 fr/s |
 | **FPGA** | Y_OSC1 14M | 14.31818 MHz frequency counter vs SOM 27 MHz | Measured within ±1.0 % (34,754 counts) |
 | **FPGA** | PLL Clocks | Bus PLL (114.545 MHz) & Pixel PLL (27/135 MHz) | Both PLL lock flags asserted |
@@ -69,6 +70,7 @@ python Tools/flash_bundle.py --bundle Release/SelfTest/q2e_bundle_selftest.zip -
 | **FPGA** | DDR3 SDRAM | Gowin DDR3 IP + `src/ddr3_tester.v` | PHY calibrated, 8-bank bursts, byte mask and walking bits read back (status bits 5-6) |
 | **FPGA** | 65C02 CPU | W65C02S in U12 runs `src/cpu_test.v` program at 1.023 MHz | Reset vector read, A0-A15 walking 1, D0-D7, RAM, ALU, decimal, stack, 65C02 opcodes (frame byte 4) |
 | **FPGA** | SOM SD (J2) | Tang Primer 20K SOM MicroSD (`src/som_sd_test.v`) | Card detect switch (D15), SPI init (CMD0/8/55/ACMD41/58/16), Sector 0 MBR signature 0x55AA verified |
+| **ESP32** | ESP32 Chip ID | Factory eFuse Base MAC (`esp_efuse_mac_get_default`) | Unique 48-bit mainboard MAC address (`[INFO]`) |
 | **ESP32** | DS3231 RTC | I2C DS3231MZ Real-Time Clock | Address `0x68` detected, 32.768 kHz oscillator ticking |
 | **ESP32** | Octal PSRAM | 8 MB Pseudo-random pattern fill & readback | Entire 8 MB pool tested, 0 bad words |
 | **ESP32** | Mainboard SD | MicroSD socket J_SD1 via ESP32 SDMMC host | Card mounted, sector write and readback CRC verified |
@@ -180,29 +182,29 @@ Simulation: `tb_cpu_siggen`.
 
 ---
 
-## Step-by-Step Board Bring-Up Procedures & Interactive Menu
+## Step-by-Step Board Bring-Up Procedures & Unified Windows Tool
 
-An interactive menu script automates all bring-up procedures with built-in hardware safety prompts:
+The standalone Windows launcher automates all bring-up procedures with built-in hardware safety prompts (zero Python required):
 
 ```powershell
-python Tools/selftest_menu.py
+Release\Q2e-Flasher.bat
 ```
 
 ### Recommended New-Board Bring-Up Sequence (e.g., Board 2)
 1. **Jumper & Power Check**: Set **JP1 shunt on pins 1-2** (ESP32 JTAG path; ignore the swapped Rev 1 silkscreen — see `PROGRAMMING.md` §3). Connect USB-C and verify the CH340 COM port appears (e.g. `COM49`). Close any other serial monitor.
-2. **Flash the Release Self-Test Bundle** (menu option `[3]`):
-   - Flashes `Release/SelfTest/q2e_bundle_selftest.zip` via `Tools/flash_bundle.py --port <COM_PORT>` (exact same method as Apple //e profile bundles).
-3. **Verify 14.31818 MHz NTSC Clock (`Y_OSC1`), PLLs, DDR3, SRAM, and ESP32** (menu option `[2]`):
+2. **Flash the Release Self-Test Bundle** (menu option `[6]`):
+   - Flashes `Release/SelfTest/q2e_bundle_selftest.zip` via `Release/flash_bundle.exe` over USB-C.
+3. **Verify 14.31818 MHz NTSC Clock (`Y_OSC1`), PLLs, DDR3, SRAM, and ESP32** (menu option `[7]`):
    - Resets the ESP32 and captures the full self-test log.
    - Confirm **`Y_OSC1 14M [PASS]`** (14.31818 MHz ±1.0 %, ~34,754 counts) and **`PLL Clocks [PASS]`** (Bus PLL 114.545 MHz + Pixel PLL 27/135 MHz locked).
-   - Confirm **`SRAM U11 [PASS]`**, **`DDR3 RAM [PASS]`**, **`HDMI Video [PASS]`**, and all ESP32 rows (**`DS3231 RTC`**, **`Octal PSRAM`**, **`Mainboard SD`**, **`Wi-Fi & NTP`**, **`USB Host 5V`**).
+   - Confirm **`SRAM [PASS]`**, **`DDR3 RAM [PASS]`**, **`HDMI Video [PASS]`**, and all ESP32 rows (**`ESP32 Chip ID`**, **`DS3231 RTC`**, **`Octal PSRAM`**, **`Mainboard SD`**, **`Wi-Fi & NTP`**, **`USB Host 5V`**).
    - If `U12` is empty, `65C02 CPU [FAIL] no reset vector fetch` is expected.
-4. **Scope the Empty CPU Socket `U12`** (menu option `[4]` — deliberate SRAM load):
+4. **Scope the Empty CPU Socket `U12`** (menu option `[8]` → `[1]` — deliberate SRAM load):
    - Confirm `U12` is empty (`EMPTY`). Loads `selftest_cpu_sig_gen.fs` to **SRAM only** (keeps `U11` SRAM deselected/Hi-Z).
    - Boots in **Mode 0 (OFF / Hi-Z)**; press `SW_RESET` once to enter **Mode 1 (Square Waves)** and probe `A0–A15`, `D0–D7`, and control pins against the table above; press `SW_RESET` to step through Modes 2–4.
-   - *(Only use option `[5]` `selftest_sig_gen` if BOTH `U12` and `U11` are unpopulated.)*
+   - *(Only use `[8]` → `[2]` `selftest_sig_gen` if BOTH `U12` and `U11` are unpopulated.)*
 5. **Test Fitted 65C02 CPU**:
-   - **Power off** the board (clears the volatile SRAM signal generator and restores the flash self-test), seat the W65C02S in `U12`, power back on, and run menu option `[2]`.
+   - **Power off** the board (clears the volatile SRAM signal generator and restores the flash self-test), seat the W65C02S in `U12`, power back on, and run menu option `[7]`.
    - Confirm **`65C02 CPU [PASS]`** and `SELF-TEST COMPLETE: 13 PASS, 0 FAIL` (or 12 PASS + `SOM SD [SKIP]` if J2 is empty).
-6. **Deploy Apple //e Firmware Bundle** (menu option `[9]`):
-   - Flash a profile bundle (`Release/Bundles/q2e_bundle_<profile>.zip`) via `Tools/flash_bundle.py` and verify boot with `Tools/board_smoke.py`.
+6. **Deploy Apple //e Firmware Bundle** (menu options `[2]` → `[4]`):
+   - Select any Apple //e profile bundle (`Release/Bundles/q2e_bundle_<profile>.zip`) and flash over USB-C, then verify boot with `Tools/board_smoke.py`.

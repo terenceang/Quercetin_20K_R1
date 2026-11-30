@@ -313,7 +313,7 @@ the FPGA image changed):
 each image, does a cold reset, and then a Ctrl-Reset, and checks both halves:
 
 ```
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/reset_matrix.py COM49 192.168.1.208
+%USERPROFILE%\.platformio\penv\Scripts\python.exe Tools/reset_matrix.py COM49 192.168.1.208
 ```
 
 | Environment | Cold reset | Warm reset (Ctrl-Reset) |

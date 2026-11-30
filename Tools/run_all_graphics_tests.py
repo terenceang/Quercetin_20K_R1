@@ -1,8 +1,9 @@
 import os, sys, time, serial
 import q2e_transfer
 
-PORT = "COM49"
-ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+PORT = sys.argv[1] if len(sys.argv) > 1 else "COM49"
+OUT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "build", "graphics_tests"))
+os.makedirs(OUT_DIR, exist_ok=True)
 
 def drain(s, timeout=0.3):
     t0 = time.time()
@@ -34,9 +35,9 @@ def download_capture(s, basename):
     time.sleep(3.0)
     drain(s, 0.5)
 
-    dest_png = os.path.join(ROOT_DIR, f"{basename}.png")
-    dest_bmp = os.path.join(ROOT_DIR, f"{basename}.bmp")
-    dest_txt = os.path.join(ROOT_DIR, f"{basename}.txt")
+    dest_png = os.path.join(OUT_DIR, f"{basename}.png")
+    dest_bmp = os.path.join(OUT_DIR, f"{basename}.bmp")
+    dest_txt = os.path.join(OUT_DIR, f"{basename}.txt")
 
     # PNG unless the engine fell back to BMP
     if not download_file(s, "/sdcard/captures/latest.png", dest_png):

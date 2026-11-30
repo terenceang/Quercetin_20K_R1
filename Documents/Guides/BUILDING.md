@@ -108,8 +108,8 @@ one pairs with which firmware are in [PROGRAMMING.md](PROGRAMMING.md)
 
 ```powershell
 cd Code/Firmware
-C:\Users\teren\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8
-C:\Users\teren\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8 -t upload --upload-port COM49
+%USERPROFILE%\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8
+%USERPROFILE%\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8 -t upload --upload-port COM49
 ```
 
 `COM49` is this bench's port; use whatever Windows assigned to the board's
@@ -117,7 +117,7 @@ CH340C USB-C port (check Device Manager). Flashing the firmware works
 regardless of the JP1 setting. The serial console afterwards is:
 
 ```powershell
-C:\Users\teren\.platformio\penv\Scripts\pio.exe device monitor -p COM49 -b 115200
+%USERPROFILE%\.platformio\penv\Scripts\pio.exe device monitor -p COM49 -b 115200
 ```
 
 An unrecognized line is ignored with a warning; use `type <text>` to send
@@ -131,7 +131,7 @@ you will use, flash persistently (this needs the normal firmware from step
 
 ```powershell
 cd <repo root>
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/fpga_sram_load.py Code/RTL/impl/pnr/q2e.fs COM49 --flash
+%USERPROFILE%\.platformio\penv\Scripts\python.exe Tools/fpga_sram_load.py Code/RTL/impl/pnr/q2e.fs COM49 --flash
 ```
 
 **JP1 must be on 1-2** for the ESP32 JTAG path (ignore the silkscreen - it
@@ -181,7 +181,7 @@ the boot checks that a timing-clean bitstream can still fail.
 ## 7. Verify
 
 ```powershell
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/board_smoke.py COM49 --expect-drives s7d1,s6d1
+%USERPROFILE%\.platformio\penv\Scripts\python.exe Tools/board_smoke.py COM49 --expect-drives s7d1,s6d1
 ```
 
 Checks status, screen text and mounted drives over the same API the Web UI
@@ -198,7 +198,7 @@ and asking the //e for a checksum over the ROM it is actually executing. One
 command does all of it:
 
 ```powershell
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/rom_matrix.py COM49
+%USERPROFILE%\.platformio\penv\Scripts\python.exe Tools/rom_matrix.py COM49
 ```
 
 For each set it runs `build.ps1 -RomSet <set>`, verifies the synthesized
@@ -221,7 +221,7 @@ re-renders the frame *on the ESP32* from the character ROM it was flashed with
 `check_bitstream_roms.py` proves the character ROM where it actually lives:
 
 ```powershell
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools\check_bitstream_roms.py
+%USERPROFILE%\.platformio\penv\Scripts\python.exe Tools\check_bitstream_roms.py
 ```
 
 Gowin bakes every `initial $readmemh(...)` into the netlist as BSRAM

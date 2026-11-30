@@ -54,9 +54,9 @@ so a mismatch looks like a fault.
 | Run the Apple //e (by profile) | Profile bundle `Release/Bundles/q2e_bundle_<profile>.zip` | Included in bundle | Fitted | Flash | HDMI; Web UI or serial console |
 | Run the Apple //e with debugger | Custom profile with `"debugger": true` | `esp32-s3-wroom-1-n16r8-developer` | Fitted | Flash | HDMI; Web UI debugger pane or serial console |
 | Check hardware with Diagnostic Card | `Release/Bundles/q2e_bundle_diagnostic.zip` | Included in bundle | Fitted | Flash | HDMI diagnostics console |
-| Check the whole board (self-test) | `Release/SelfTest/q2e_bundle_selftest.zip` | Included in bundle | Fitted or empty | Flash | HDMI console or `Run-SelfTest.bat` |
-| Is the CPU running, or frozen? | `Release/SelfTest/cpu_min.fs` | Normal, required | Fitted | SRAM only | `python Code/RTL/tools/cpu_min_read.py` (or `Run-SelfTest.bat` `[8]`) |
-| Standalone U11 SRAM check | `Release/SelfTest/sram_test.fs` | Normal, required | Fitted or empty | SRAM only | `python Code/RTL/tools/sram_test_run.py` (or `Run-SelfTest.bat` `[7]`) |
+| Check the whole board (self-test) | `Release/SelfTest/q2e_bundle_selftest.zip` | Included in bundle | Fitted or empty | Flash | HDMI console or `Release\Q2e-Flasher.bat` (`[7]`) |
+| Is the CPU running, or frozen? | `Release/SelfTest/cpu_min.fs` | Normal, required | Fitted | SRAM only | `python Code/RTL/tools/cpu_min_read.py` (or `Q2e-Flasher.bat` `[8]` → `[4]`) |
+| Standalone U11 SRAM check | `Release/SelfTest/sram_test.fs` | Normal, required | Fitted or empty | SRAM only | `python Code/RTL/tools/sram_test_run.py` (or `Q2e-Flasher.bat` `[8]` → `[3]`) |
 | Scope the CPU pads (`U11` SRAM fitted) | `Release/SelfTest/selftest_cpu_sig_gen.fs` (holds `U11` Hi-Z) | Either | **Empty** (`U11` fitted OK) | SRAM only | Scope or meter; `SW_RESET` steps Modes 0–4 (`SELFTEST.md`) |
 | Scope the CPU pads and SRAM pads | `Release/SelfTest/selftest_sig_gen.fs` | Either | **Empty, and `U11` empty** | SRAM only | Scope or meter; `SW_RESET` steps Modes 0–4 (`SELFTEST.md`) |
 
@@ -104,7 +104,7 @@ ESP32 firmware:
 - **Normal (release, `rev1`):** `pio run -e esp32-s3-wroom-1-n16r8 -t upload --upload-port COM49` in `Code/Firmware`
   (`SELFTEST 0` in `main.c`).
 - **Developer (`rev1-developer`):** `pio run -e esp32-s3-wroom-1-n16r8-developer -t upload --upload-port COM49`.
-- **Self-test:** `python Tools/flash_bundle.py --profile selftest --port COM49` (or `Release\SelfTest\Run-SelfTest.bat`). To build your own, use `pio run -d Code/Firmware -e esp32-s3-wroom-1-n16r8-selftest`.
+- **Self-test:** `python Tools/flash_bundle.py --profile selftest --port COM49` (or `Release\Q2e-Flasher.bat` → `[6]`). To build your own, use `pio run -d Code/Firmware -e esp32-s3-wroom-1-n16r8-selftest`.
 
 Both firmwares include the serial loader, so changing FPGA image never needs a firmware change first.
 
@@ -180,11 +180,11 @@ The Developer Flow optimizes for rapid edit-compile-test cycles, zero wear on fl
    - Make C/C++ firmware changes in `Code/Firmware/src/`.
    - Build and flash the ESP32 application directly via PlatformIO:
      ```powershell
-     C:\Users\teren\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8 -t upload --upload-port COM49
+     %USERPROFILE%\.platformio\penv\Scripts\pio.exe run -e esp32-s3-wroom-1-n16r8 -t upload --upload-port COM49
      ```
    - Monitor system logs, SPI link status, and dynamic ROM staging:
      ```powershell
-     C:\Users\teren\.platformio\penv\Scripts\pio.exe device monitor -p COM49 -b 115200
+     %USERPROFILE%\.platformio\penv\Scripts\pio.exe device monitor -p COM49 -b 115200
      ```
 
 4. **Cycle C: Machine Profile Tuning & System Verification**:

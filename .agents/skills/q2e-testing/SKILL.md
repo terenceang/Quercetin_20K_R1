@@ -5,7 +5,7 @@ description: >-
   Quercetin //e 20K Rev 1 boards (including new boards like Board 2). Use whenever testing clocks
   (14.31818 MHz NTSC master clock Y_OSC1, PLLs), DDR3, SRAM U11, the 65C02 CPU socket U12,
   scoping pins with selftest_cpu_sig_gen / selftest_sig_gen, flashing Release/SelfTest/, running
-  Tools/selftest_menu.py, or running bench smoke/regression tests.
+  Release/Q2e-Flasher.bat, or running bench smoke/regression tests.
 ---
 
 # Testing & Bringing Up a Quercetin //e 20K Rev 1 Board
@@ -42,13 +42,13 @@ Rebuild all prebuilt artifacts in one step:
 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File Tools/build_selftest_all.ps1
 ```
 
-## Interactive Menu (Recommended for Bench Use)
+## Unified Windows Flasher & Self-Test Menu (Recommended for Bench Use)
 
 ```powershell
-C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/selftest_menu.py
+Release\Q2e-Flasher.bat
 ```
 
-Auto-detects the COM port, captures & summarizes self-test logs, flashes `Release/SelfTest/`, enforces `EMPTY` / `BOTH EMPTY` safety confirmations before SRAM-loading signal generators, prints the scope frequency table, and restores Apple //e bundles.
+Zero-Python launcher (`Release\flash_bundle.exe` + PowerShell): auto-detects the COM port, verifies `Release/manifest.json` CRCs, probes live `SOM FPGA` + `ESP32 FW`, flashes Apple //e or Self-Test bundles (`[4]` / `[6]`), captures & summarizes self-test logs (`[7]`), enforces `EMPTY` / `BOTH EMPTY` safety confirmations in the `[8]` SRAM troubleshooting sub-menu, and updates bundles from GitHub (`[U]`).
 
 ## Core Testing Procedures
 
@@ -57,7 +57,7 @@ Auto-detects the COM port, captures & summarizes self-test logs, flashes `Releas
    ```powershell
    C:\Users\teren\.platformio\penv\Scripts\python.exe Tools/flash_bundle.py --bundle Release/SelfTest/q2e_bundle_selftest.zip --port COM49
    ```
-2. Reset the ESP32 cleanly (pulse RTS) and capture ~30 s of serial output (or use `selftest_menu.py` option `[2]`).
+2. Reset the ESP32 cleanly (pulse RTS) and capture ~30 s of serial output (or use `Release\Q2e-Flasher.bat` option `[7]`).
 3. Key pass criteria:
    - `FPGA ID [PASS]`: `JTAG IDCODE 0x0000081B`
    - `Y_OSC1 14M [PASS]`: `14.31818 MHz Apple master clock within +-1.0 % (34,754 counts)`

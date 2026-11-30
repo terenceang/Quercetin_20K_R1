@@ -33,13 +33,14 @@ Full safety rules & symptom-by-symptom fixes: **[Hardware Warnings & Troubleshoo
    - Compact one-piece rear-audio case in [`Hardware/enclosure/rear_audio/compact/`](Hardware/enclosure/rear_audio/compact/README.md) (fasteners in [`Hardware/MECHANICAL_BOM.md`](Hardware/MECHANICAL_BOM.md)).
 4. **Test the Board & Install the CPU (`U12`)**
    - Set **`JP1` to pins 1–2 (GND side)** and connect USB-C.
-   - Double-click **`Release\SelfTest\Run-SelfTest.bat`** (self-contained Windows script — zero Python required) to verify clocks (`Y_OSC1 14M`), PLLs, DDR3, SRAM `U11`, HDMI, SPI, SD, RTC, PSRAM, Wi-Fi, and USB 5V *(with `U12` empty, `65C02 CPU [FAIL]` is expected)*.
-   - **Before soldering `U12` directly to the PCB**: run **`Run-SelfTest.bat` → `[5]` (`selftest_cpu_sig_gen.fs`)**, press `SW_RESET` once for **Mode 1 (Square Waves)**, and probe all 32 `U12` pads to confirm every line is clean.
-   - **Power off**, solder `U12`, power back on, and re-run Self-Test (`[2]`) to confirm **`65C02 CPU [PASS]`**.
+   - Double-click **`Release\Q2e-Flasher.bat`** (standalone Windows tool — zero Python required, uses `Release\flash_bundle.exe`) → **`[6]` Flash Self-Test Bundle** & **`[7]` Run & Capture Self-Test Log** to verify clocks (`Y_OSC1 14M`), PLLs, DDR3, SRAM `U11`, HDMI, SPI, SD, RTC, PSRAM, Wi-Fi, USB 5V, `SOM Flash ID`, and `ESP32 Chip ID` *(with `U12` empty, `65C02 CPU [FAIL]` is expected)*.
+   - **Before soldering `U12` directly to the PCB**: run **`Q2e-Flasher.bat` → `[8]` (SRAM Troubleshooting sub-menu) → `[1]` (`selftest_cpu_sig_gen.fs`)**, press `SW_RESET` once for **Mode 1 (Square Waves)**, and probe all 32 `U12` pads to confirm every line is clean.
+   - **Power off**, solder `U12`, power back on, and re-run Self-Test (`[7]`) to confirm **`65C02 CPU [PASS]`**.
 5. **Supply Apple //e ROMs & Flash a Profile**
    - Place your Apple //e ROM dumps per [`Machine/ROMs/README.md`](Machine/ROMs/README.md) *(ROMs are copyrighted and not included in bundles)*.
-   - Flash any bundle from [`Release/Bundles/`](Release/Bundles) over USB-C using **WebFlasher** (Chrome/Edge).
-   - Once booted, use the **Web UI** over Wi-Fi to mount disks, change video/speed/RAM settings, or switch profiles via OTA.
+   - Flash any bundle from [`Release/Bundles/`](Release/Bundles) over USB-C using **`Release\Q2e-Flasher.bat`** (`[2]` select profile → `[4]` flash) or **WebFlasher** (Chrome/Edge).
+   - On first boot with no saved Wi-Fi, scan the HDMI splash QR code to join **`Apple2e-Q20K`** — the captive portal (`/setup`) opens automatically to configure your Wi-Fi network.
+   - Once connected, use the **Web UI** over Wi-Fi to mount disks, change video/speed/RAM settings, or switch profiles via OTA. *(Press `[U]` in `Q2e-Flasher.bat` anytime to pull updated bundles from GitHub with CRC32 verification against `Release/manifest.json`.)*
 
 ---
 
@@ -66,7 +67,7 @@ Six ready-to-flash profiles ship in [`Release/Bundles/`](Release/Bundles) (all i
 | Folder | What's Inside |
 | :--- | :--- |
 | [**Hardware/**](Hardware) | KiCad 10 schematics/PCB, JLCPCB Gerbers & PCBA files, [`ibom.html`](Hardware/mainboard/kicad/bom/ibom.html), [`BOM.md`](Hardware/BOM.md), and 3D enclosures |
-| [**Release/**](Release/README.md) | Ready-to-flash profile bundles (`Bundles/`) and Windows self-test suite (`SelfTest/Run-SelfTest.bat`) |
+| [**Release/**](Release/README.md) | Ready-to-flash profile bundles (`Bundles/`), Self-Test suite (`SelfTest/`), CRC manifest (`manifest.json`), and unified zero-Python Windows flasher (`Q2e-Flasher.bat`) |
 | [**Machine/**](Machine) | Factory profile JSONs (`Profiles/`), ROM drop-zone guide (`ROMs/README.md`), and disk folder (`Disks/`) |
 | [**Code/**](Code) | FPGA Verilog (`RTL/`), ESP32-S3 firmware (`Firmware/`), React 19 Web UI (`Web/`), and WebFlasher (`WebFlasher/`) |
 | [**Documents/**](Documents/README.md) | Guides, troubleshooting, and full PRD chapters (`00`–`18`) |

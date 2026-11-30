@@ -1,7 +1,7 @@
 import sys, time, serial
 
-port = "COM49"
 cmd = sys.argv[1] if len(sys.argv) > 1 else "disks"
+port = sys.argv[2] if len(sys.argv) > 2 else "COM49"
 
 s = serial.Serial()
 s.port, s.baudrate, s.timeout = port, 115200, 1.0

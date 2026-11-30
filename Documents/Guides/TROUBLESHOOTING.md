@@ -19,9 +19,9 @@
 
 | Goal | Recommended Method |
 |---|---|
-| **Switch / re-flash an Apple //e profile** | **Web UI** → *Update* tab (Wi-Fi OTA) with `Release/Bundles/q2e_bundle_<profile>.zip`, or **WebFlasher** over USB-C in Chrome/Edge. |
-| **Run full hardware self-test (Windows)** | Double-click **`Release\SelfTest\Run-SelfTest.bat`** (zero Python required for Wi-Fi OTA flashing, log capture, and deliberate SRAM tests). |
-| **Return from Self-Test to Apple //e** | Flash any `Release/Bundles/q2e_bundle_<profile>.zip` over **USB-C** (WebFlasher in Chrome/Edge, or `python Tools/flash_bundle.py --profile gaming --port COM49`). |
+| **Switch / re-flash an Apple //e profile** | Double-click **`Release\Q2e-Flasher.bat`** (USB-C, zero Python), **WebFlasher** (USB-C in Chrome/Edge), or **Web UI** → *Update* tab (Wi-Fi OTA) with `Release/Bundles/q2e_bundle_<profile>.zip`. |
+| **Run full hardware self-test (Windows)** | Double-click **`Release\Q2e-Flasher.bat`** → **`[6]`** (flash Self-Test) / **`[7]`** (capture log) / **`[8]`** (deliberate SRAM troubleshooting sub-menu). Zero Python required. |
+| **Return from Self-Test to Apple //e** | Run **`Release\Q2e-Flasher.bat`** → `[2]` select Apple //e profile → `[4]` flash over **USB-C** (or WebFlasher in Chrome/Edge). |
 | **Reset runtime settings & drives to profile defaults** | Web UI → *Config* → **Reset Settings**, or serial console: `config reset all`. |
 
 ---
@@ -31,14 +31,14 @@
 ### 1. No HDMI Output / Black Screen
 - **Check power & `FPGA_DONE`**: Ensure USB-C supplies clean 5 V and the Tang Primer 20K SOM is seated firmly in the SO-DIMM slot.
 - **Check monitor compatibility**: Quercetin //e outputs **720×480p60** (CEA-861). Some displays take 2–3 seconds to lock after power-on.
-- **Verify FPGA is programmed**: Run `Release\SelfTest\Run-SelfTest.bat` → option `[2]` (if running Self-Test) or check serial console (`115200` baud) for `FPGA_DONE=1` and `HPD HIGH`.
+- **Verify FPGA is programmed**: Run `Release\Q2e-Flasher.bat` (auto-probes live `SOM FPGA` & `ESP32 FW` on startup, or use `[7]` if running Self-Test) or check serial console (`115200` baud) for `FPGA_DONE=1` and `HPD HIGH`.
 
 ### 2. Board Stops on Splash / Missing or Invalid ROMs
 - **Why**: Apple //e ROMs are copyrighted and **never** included inside `.zip` bundles.
 - **Fix**: Place your ROM dumps in `Machine/ROMs/` (or in the same folder as the `.zip` bundle) and re-flash via WebFlasher / Web UI / `flash_bundle.py`. Each ROM is CRC32-verified against `Code/RTL/tools/roms.csv` before upload to `/spiffs/roms/`.
 
 ### 3. Boot Disk Shows Red `(MISSING)` on Splash or Drops to Applesoft BASIC `]`
-- **Why**: The profile specifies a starting disk (e.g., `CPM223MS.woz` for `cpm`, `geos.hdv` for `gui`, `Total Replay v6.1.hdv` for `gaming`) that was not found in `/sdcard/Disks/` on the MicroSD card.
+- **Why**: Either no MicroSD card is mounted in `J_SD1` (the HDMI boot splash displays **`NO SD CARD (J_SD1)`** in orange for 5 seconds), or the profile's starting disk (e.g., `CPM223MS.woz` for `cpm`, `geos.hdv` for `gui`, `Total Replay v6.1.hdv` for `gaming`, `pcpiboot.woz` for `pcpi`) was not found in `/sdcard/Disks/`.
 - **Fix**:
   - Confirm the MicroSD card is seated in mainboard socket `J_SD1` (FAT32) and the disk image exists in `/sdcard/Disks/`.
   - Upload or mount any disk via the **Web UI → Disks** tab.
@@ -52,19 +52,19 @@
 
 ### 5. Web UI Unreachable / Wi-Fi Not Connecting / HTTP 401
 - **Find the IP**: Check the bottom of the HDMI boot splash screen or connect at `115200` baud over USB-C and run `status` / `wifi`.
-- **Fallback AP mode**: If the saved Wi-Fi network is unreachable, Copper starts a setup AP so you can reconfigure credentials.
+- **Fallback AP & Captive Portal**: If no Wi-Fi is saved or the saved network is unreachable, Copper raises SoftAP **`Apple2e-Q20K`** (`192.168.4.1`) and shows its QR code and password on the HDMI splash screen. Scanning the QR code joins the AP and automatically opens the **`/setup`** captive portal to select your Wi-Fi network.
 - **HTTP 401 Unauthorized**: If API token authentication is enabled, enter your token in the Web UI (or pass `--token <token>` to CLI tools). The USB-C serial console is always exempt from token auth.
 
 ### 6. `65C02 CPU [FAIL]` in Self-Test (or Board Stuck with `RESB=0`)
 - **If `U12` is empty**: `65C02 CPU [FAIL] no reset vector fetch` is expected.
 - **If `U12` is fitted**:
   1. Power off and check `U12` pin 1 orientation and seating in the PLCC-44 socket.
-  2. With normal Apple //e firmware running, run **`Run-SelfTest.bat` → option `[8]` (`cpu_min.fs`, deliberate SRAM load)** to check if the CPU fetches reset vectors (`$FFFC`) and toggles `SYNC`/`A0–A15` or is frozen (`IRQB`/`RDY`/`NMIB`/`BE` stuck low).
-  3. To scope every CPU socket pin: **power off, remove `U12`**, power on, and run **`Run-SelfTest.bat` → option `[5]` (`selftest_cpu_sig_gen.fs`, deliberate SRAM load)**.
+  2. With normal Apple //e firmware running, run **`Q2e-Flasher.bat` → `[8]` → `[4]` (`cpu_min.fs`, deliberate SRAM load)** to check if the CPU fetches reset vectors (`$FFFC`) and toggles `SYNC`/`A0–A15` or is frozen (`IRQB`/`RDY`/`NMIB`/`BE` stuck low).
+  3. To scope every CPU socket pin: **power off, remove `U12`**, power on, and run **`Q2e-Flasher.bat` → `[8]` → `[1]` (`selftest_cpu_sig_gen.fs`, deliberate SRAM load)**.
      - Boots safely in **Mode 0 (OFF / Hi-Z)** — press **`SW_RESET` once** to enter **Mode 1 (Square Waves)** and probe `A0–A15`, `D0–D7`, `PHI2`, `RWB`, `BE`, `RESB`, `RDY`, `IRQB`, `NMIB`, `SYNC`.
 
 ### 7. `SRAM U11 [FAIL]` in Self-Test
-- With normal Apple //e firmware running, run **`Run-SelfTest.bat` → option `[7]` (`sram_test.fs`)** or `python Code/RTL/tools/sram_test_run.py COM49`.
+- With normal Apple //e firmware running, run **`Q2e-Flasher.bat` → `[8]` → `[3]` (`sram_test.fs`)** or `python Code/RTL/tools/sram_test_run.py COM49`.
 - It parks the 65C02 (`BE=0, RESB=0, PHI2=0`), sweeps all 128 KB (`IS61WV1288`), and prints the **exact failing physical address**, expected vs actual byte, and **per-bit error tally (`D7..D0`)** so you can inspect the exact solder joint.
 
 ### 8. `Y_OSC1 14M [FAIL]` or `PLL Clocks [FAIL]`

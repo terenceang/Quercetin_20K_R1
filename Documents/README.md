@@ -7,7 +7,7 @@ All project documentation lives under `Documents/`, organized into five folders.
 ### End Users & Board Builders
 1. [README.md](../README.md) — Overview, **Building the Project** (full/partial PCBA, `ibom.html`, install `U12` CPU last), and hardware warnings.
 2. [Guides/TROUBLESHOOTING.md](Guides/TROUBLESHOOTING.md) — Critical safety rules (`JP1 1–2`, pre-solder `U12` sig-gen check, SRAM-only interlocks) and symptom-by-symptom fixes.
-3. [Guides/SELFTEST.md](Guides/SELFTEST.md) — Running `Release\SelfTest\Run-SelfTest.bat`, interpreting all 13 self-test rows, and scoping the 32 `U12` CPU pads before soldering the 65C02.
+3. [Guides/SELFTEST.md](Guides/SELFTEST.md) — Running `Release\Q2e-Flasher.bat`, interpreting all self-test rows (including `SOM Flash ID` & `ESP32 Chip ID`), and scoping the 32 `U12` CPU pads before soldering the 65C02.
 4. [Machine/ROMs/README.md](../Machine/ROMs/README.md) & [Release/README.md](../Release/README.md) — Supplying Apple //e ROM dumps, factory profile bundles, and flashing via WebFlasher / Web UI.
 
 ### Developers & Contributors
@@ -27,7 +27,7 @@ Operational and architectural guides for building, flashing, and debugging the R
 | Guide | Purpose |
 | :--- | :--- |
 | [TROUBLESHOOTING.md](Guides/TROUBLESHOOTING.md) | Hardware safety warnings, pre-solder CPU sig-gen rule, and end-user symptom troubleshooting |
-| [SELFTEST.md](Guides/SELFTEST.md) | Rev 1 unattended boot self-test bitstream, `Run-SelfTest.bat`, and 5-mode CPU-socket signal generator |
+| [SELFTEST.md](Guides/SELFTEST.md) | Rev 1 unattended boot self-test bitstream, `Q2e-Flasher.bat`, and 5-mode CPU-socket signal generator |
 | [BUILDING.md](Guides/BUILDING.md) | Fresh-clone setup: supplying ROM dumps, building Silicon & Copper, flashing, and first boot |
 | [PROGRAMMING.md](Guides/PROGRAMMING.md) | Flashing workflows, JP1 JTAG selector, ESP32 serial loader, and JTAG troubleshooting |
 | [BOOT_SEQUENCE.md](Guides/BOOT_SEQUENCE.md) | Reset sources, cold vs. warm boot, slot scan, and reset matrix verification |
